@@ -1,4 +1,4 @@
-# Portfólio Neural OS
+# Portfólio RPG
 
 Portfólio de Rodrigo dos Santos Silva em forma de RPG: cada trabalho é uma região do mapa e cada tecnologia, um boss. O currículo tradicional continua a um clique.
 
