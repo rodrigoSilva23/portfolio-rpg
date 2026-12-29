@@ -51,8 +51,8 @@
     "jobId": "smartwork",
     "via": "python",
     "text": {
-      "pt": "Hoje automatizo a conferência de documentos, unindo Laravel, Python e React.",
-      "en": "Today I automate document checking, bringing Laravel, Python and React together."
+      "pt": "Hoje automatizo a análise de documentos com OCR e Gemini, unindo Laravel, Python e React.",
+      "en": "Today I automate document analysis with OCR and Gemini, bringing Laravel, Python and React together."
     }
   }
 ]

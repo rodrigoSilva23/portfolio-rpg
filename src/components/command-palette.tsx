@@ -78,7 +78,8 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
     <dialog
       ref={dialog}
       aria-label={t("title")}
-      onClose={onClose}
+      // Em desenvolvimento o React monta duas vezes: ignora o fechamento de um dialog já reaberto.
+      onClose={(event) => !event.currentTarget.open && onClose()}
       onCancel={(event) => {
         // Esc passa pelo React, para a saída ser animada.
         event.preventDefault();
@@ -92,9 +93,9 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.1 } }}
         transition={{ duration: 0.16 }}
-        className="border-2 border-ink bg-surface shadow-glow"
+        className="panel [--frame:var(--signal)]"
       >
-        <div className="flex items-stretch border-b-2 border-ink">
+        <div className="flex items-stretch border-b-4 border-line-soft">
           <input
             autoFocus
             role="combobox"
@@ -118,9 +119,9 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
                 choose(options[active]);
               }
             }}
-            className="min-w-0 flex-1 bg-transparent px-5 py-4 text-lg outline-none placeholder:text-muted"
+            className="min-w-0 flex-1 label bg-transparent px-5 py-4 outline-none placeholder:text-muted"
           />
-          <button type="button" onClick={onClose} className="press px-5 text-base text-muted hover:text-ink">
+          <button type="button" onClick={onClose} className="press label px-5 text-muted hover:text-ink">
             {t("close")}
           </button>
         </div>
@@ -146,8 +147,8 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
                   transition={{ type: "spring", stiffness: 700, damping: 48 }}
                 />
               )}
-              <span className="font-semibold">{option.label}</span>
-              {option.kind && <span className="shrink-0 text-sm">{option.kind}</span>}
+              <span className="label">{option.label}</span>
+              {option.kind && <span className="label shrink-0 text-lg">{option.kind}</span>}
             </li>
           ))}
         </ul>

@@ -6,9 +6,10 @@ import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { drawHero, HERO } from "@/game/hero";
-import type { Draw } from "@/game/pixels";
+import { COMPANION, drawCompanion } from "@/game/oracle";
+import { looped, type Draw } from "@/game/pixels";
 import { useProgress } from "@/game/progress";
-import { CASTLE, LAST_STOP, routeTo, START, stopAt, WORLD, type Point } from "@/game/map";
+import { CASTLE, DENSITY, LAST_STOP, routeTo, START, stopAt, WORLD, type Point } from "@/game/map";
 import { regions } from "@/game/regions";
 import { getSkill, profile } from "@/lib/content";
 import { chapterFor } from "@/lib/story";
@@ -18,8 +19,12 @@ import { Battle } from "./battle";
 import { focusHere } from "./focus";
 import { PixelCanvas } from "./pixel-canvas";
 
-const idle: Draw = (ctx, frame) => drawHero(ctx, frame, "idle");
-const walk: Draw = (ctx, frame) => drawHero(ctx, frame, "walk");
+const idle: Draw = (p, frame) => drawHero(p, frame, "idle");
+const walk: Draw = (p, frame) => drawHero(p, frame, "walk");
+
+const companion = looped(drawCompanion);
+/** Parada do boss final: vencido, ele acompanha o protagonista. */
+const ORACLE = "oraculo";
 
 /** Pixels do mapa por segundo. */
 const SPEED = 62;
@@ -62,6 +67,7 @@ export function Journey() {
 
   // O mapa sempre cobre a tela; onde não couber inteiro, a câmera segue o protagonista.
   const scale = Math.max(2, Math.ceil(Math.max(view.width / WORLD.width, view.height / WORLD.height)));
+  const heroScale = (scale / DENSITY) * 0.75;
   const follow = (size: number, length: number) => (value: number) => Math.round(clamp(size / 2 - value * scale, size - length * scale, 0));
   const cameraX = useTransform(x, follow(view.width, WORLD.width));
   const cameraY = useTransform(y, follow(view.height, WORLD.height));
@@ -113,7 +119,7 @@ export function Journey() {
   const focusY = open === null ? 0 : stopAt(open)[1];
   const panelOnTop = focusY * scale + follow(view.height, WORLD.height)(focusY) > view.height * 0.5;
 
-  const reachable = (index: number) => index === 0 || cleared.includes(regions[index - 1].job.id);
+  const reachable = (index: number) => index === 0 || cleared.includes(regions[index - 1].id);
   const choose = (index: number) => {
     if (walking) return;
     if (reachable(index)) void goTo(index);
@@ -136,7 +142,7 @@ export function Journey() {
   const chapter = current && chapterFor(current.job.id);
   const locked = open !== null && !reachable(open);
   const bossName = current?.name[locale] ?? "";
-  const placeName = (index: number) => regions[index]?.job.shortName ?? t("castle");
+  const placeName = (index: number) => regions[index]?.boss.place?.name[locale] ?? regions[index]?.job.shortName ?? t("castle");
   const ready = view.width > 0;
   const battling = screen === "battle" && current;
 
@@ -158,7 +164,7 @@ export function Journey() {
           {screen === "map" && (
             <ol aria-label={t("map")}>
               {[...regions, null].map((region, index) => {
-                const done = region ? cleared.includes(region.job.id) : false;
+                const done = region ? cleared.includes(region.id) : false;
                 const isOpen = reachable(index);
                 const [left, top] = region ? stopAt(index) : CASTLE.at;
                 return (
@@ -188,9 +194,14 @@ export function Journey() {
             </ol>
           )}
           <m.div aria-hidden="true" style={{ x: heroX, y: heroY }} className="pointer-events-none absolute top-0 left-0">
-            <div className="absolute" style={{ left: (-HERO.width * scale) / 2, top: -(HERO.height - 2) * scale * 0.75, transform: `scale(${facing * 0.75}, 0.75)`, transformOrigin: "50% 0" }}>
-              <PixelCanvas {...HERO} scale={scale} fps={walking ? 9 : 5} draw={walking ? walk : idle} />
+            <div className="absolute" style={{ left: (-HERO.width * heroScale) / 2, top: -(HERO.height - 2) * heroScale, transform: `scaleX(${facing})` }}>
+              <PixelCanvas {...HERO} scale={heroScale} fps={walking ? 14 : 10} draw={walking ? walk : idle} />
             </div>
+            {cleared.includes(ORACLE) && (
+              <div className="absolute" style={{ left: -HERO.width * heroScale * 0.95 * facing - (COMPANION.width * heroScale) / 2, top: -HERO.height * heroScale * 1.02 }}>
+                <PixelCanvas {...COMPANION} scale={heroScale} fps={10} draw={companion} />
+              </div>
+            )}
           </m.div>
         </m.div>
       )}
@@ -256,12 +267,12 @@ export function Journey() {
         >
           {current ? (
             <>
-              <p className="text-[#d9b3ff]"><Period start={current.job.start} end={current.job.end} /></p>
-              <h2 className="text-[2rem] leading-none">{current.job.company}</h2>
+              {!current.boss.place && <p className="text-[#d9b3ff]"><Period start={current.job.start} end={current.job.end} /></p>}
+              <h2 className="text-[2rem] leading-none">{current.boss.place?.title[locale] ?? current.job.company}</h2>
               <p className="mt-2" aria-live="polite">
-                {locked ? t("blocked") : `${t("boss", { boss: bossName })}, ${current.boss.title[locale]}. ${t("hint")}`}
+                {locked ? t("blocked") : `${t("boss", { boss: bossName })}, ${current.boss.title[locale]}. ${current.boss.place?.hint[locale] ?? t("hint")}`}
               </p>
-              {!locked && chapter?.via && <p className="mt-1 text-[#ffe08a]">{t("carried", { skill: getSkill(chapter.via).name[locale] })}</p>}
+              {!locked && !current.boss.place && chapter?.via && <p className="mt-1 text-[#ffe08a]">{t("carried", { skill: getSkill(chapter.via).name[locale] })}</p>}
             </>
           ) : (
             <>
@@ -271,7 +282,7 @@ export function Journey() {
           )}
           {!current && !locked && (
             <ul className="mt-3 flex flex-wrap gap-x-4 text-[#d9b3ff]">
-              {regions.map((region) => <li key={region.job.id}>{region.name[locale]}</li>)}
+              {regions.map((region) => <li key={region.id}>{region.name[locale]}</li>)}
             </ul>
           )}
           <div className="mt-4 flex flex-wrap gap-4">
@@ -293,7 +304,7 @@ export function Journey() {
           region={current}
           width={view.width}
           height={view.height}
-          onWin={() => clear(current.job.id)}
+          onWin={() => clear(current.id)}
           onLeave={() => {
             setScreen("map");
             setOpen(null);

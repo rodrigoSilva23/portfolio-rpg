@@ -12,6 +12,7 @@
   --muted: #59168b;
   --line: #d9b3ff; /* linhas de destaque */
   --line-soft: #e6d5fb; /* divisórias */
+  --frame: #2a1250; /* moldura dos painéis */
   --signal: #7f22fe;
   --on-signal: #ffffff;
 }
@@ -24,6 +25,7 @@
   --muted: #d9b3ff;
   --line: #8200da;
   --line-soft: #3a1560;
+  --frame: #8a5cd0;
   --signal: #c07eff;
   --on-signal: #110720;
 }
@@ -38,7 +40,7 @@
   --color-signal: var(--signal);
   --color-on-signal: var(--on-signal);
   --font-sans: var(--font-archivo), system-ui, sans-serif;
-  --shadow-glow: 0 10px 36px -14px var(--signal);
+  --font-pixel: var(--font-vt323), ui-monospace, monospace;
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -62,12 +64,34 @@
   }
 }
 
+/* Títulos na fonte pixelada. Ela só tem um peso; o negrito simulado borraria os pixels. */
 @utility display {
-  font-stretch: 125%;
-  font-weight: 750;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-synthesis: none;
+  font-variant-ligatures: none;
+  line-height: 0.95;
   text-wrap: balance;
+}
+/* Rótulos, menus e datas. */
+@utility label {
+  font-family: var(--font-pixel);
+  font-size: 1.4rem;
+  font-weight: 400;
+  font-synthesis: none;
+  font-variant-ligatures: none;
+  line-height: 1.2;
+}
+
+/* Painel que acompanha o tema, com a mesma moldura de cantos cortados do jogo. */
+@utility panel {
+  background: var(--surface);
+  margin: 4px;
+  box-shadow:
+    0 -4px 0 var(--frame),
+    0 4px 0 var(--frame),
+    -4px 0 0 var(--frame),
+    4px 0 0 var(--frame);
 }
 
 @utility link {
@@ -88,30 +112,80 @@
   }
 }
 
-@utility btn {
-  display: inline-block;
-  background: var(--signal);
-  color: var(--on-signal);
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  transition: scale 150ms var(--ease-out-soft);
-  &:hover {
-    box-shadow: var(--shadow-glow);
-  }
-  &:active {
-    scale: 0.97;
-  }
-}
-
 /* Item apontado pela URL (/stack#laravel). O atributo vem do AssistantProvider:
    o navegador não atualiza :target quando a navegação é feita pelo Next. */
 .anchor[data-target] {
-  box-shadow: -0.375rem 0 0 var(--bg), -0.625rem 0 0 var(--signal);
+  --frame: var(--signal);
 }
 
 @keyframes fade-in {
   from {
     opacity: 0;
+  }
+}
+
+/* Na camada de componentes, para utilitários como `hidden` continuarem valendo. */
+@layer components {
+  /* Animação de folhas geradas por scripts/draw-journey.mjs: --w, --h, --n (quadros) e --s (ampliação). */
+  .sprite {
+    display: block;
+    flex: none;
+    width: calc(var(--w) * var(--s, 1) * 1px);
+    height: calc(var(--h) * var(--s, 1) * 1px);
+    background-size: calc(var(--w) * var(--n) * var(--s, 1) * 1px) 100%;
+    image-rendering: pixelated;
+    animation: sprite var(--time) steps(var(--n)) infinite;
+  }
+  @keyframes sprite {
+    to {
+      background-position-x: calc(var(--w) * var(--n) * var(--s, 1) * -1px);
+    }
+  }
+  .item {
+    display: block;
+    flex: none;
+    width: calc(32px * var(--s, 1));
+    height: calc(32px * var(--s, 1));
+    background-image: url("/journey/items.png");
+    background-position-x: calc(var(--at) * var(--s, 1) * -32px);
+    background-size: auto 100%;
+    image-rendering: pixelated;
+  }
+  /* Cenário 960x400 com o horizonte (linha 256 do desenho) na altura --horizon. */
+  .scene::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--horizon, 70%) - 256px * var(--zoom, 1));
+    height: calc(400px * var(--zoom, 1));
+    background: var(--scene) 50% 0 / calc(960px * var(--zoom, 1)) 100%;
+    image-rendering: pixelated;
+  }
+  /* Compartimento do inventário, com a trama de dois tons dos consoles antigos. */
+  .slot {
+    background: repeating-conic-gradient(#2a1756 0 25%, #35206a 0 50%) 0 0 / 8px 8px;
+  }
+  /* Cursor de menu: aparece no item apontado. */
+  .menu-item {
+    position: relative;
+    &:is(:hover, :focus-visible)::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: calc(0.375rem + 0.6em - 6px);
+      width: 8px;
+      height: 12px;
+      background: currentColor;
+      clip-path: polygon(0 0, 50% 0, 50% 33%, 100% 33%, 100% 67%, 50% 67%, 50% 100%, 0 100%);
+    }
+  }
+  .road {
+    background: url("/journey/road.png") 0 0 / 44px 128px repeat-y;
+    image-rendering: pixelated;
+  }
+  .road-flat {
+    background: url("/journey/road-flat.png") 0 0 / 128px 44px repeat-x;
+    image-rendering: pixelated;
   }
 }
 
@@ -139,6 +213,8 @@
 }
 @utility pixel-btn {
   display: inline-block;
+  font-family: var(--font-pixel);
+  font-synthesis: none;
   background: #c07eff;
   color: #110720;
   padding: 0.7rem 1.1rem;
@@ -180,48 +256,52 @@
     opacity: 0;
   }
 }
-.fx-lunge {
-  animation: lunge 480ms steps(6);
-}
 .fx-lunge-back {
-  animation: lunge 480ms steps(6);
-  --reach: -18%;
+  animation: lunge 480ms steps(6) 120ms;
 }
+/* Recuo e tremor começam junto com o impacto desenhado em src/game/effects.ts. */
 .fx-hurt {
-  animation: hurt 420ms steps(2) 260ms 2;
+  animation: hurt 420ms steps(4) var(--impact);
 }
-.fx-shot {
-  opacity: 0;
-  animation: shot 380ms steps(9);
+.fx-shake {
+  animation: shake 360ms steps(6) var(--impact);
+}
+.fx-shake-back {
+  animation: shake-back 300ms steps(6) var(--impact);
 }
 .fx-damage {
-  animation: damage 900ms steps(8) 300ms both;
-}
-.fx-faint {
-  animation: faint 900ms steps(9) forwards;
+  animation: damage 1100ms steps(14) var(--impact) both;
 }
 .fx-blink {
   animation: soft-blink 1s steps(2) infinite;
 }
 @keyframes lunge {
-  40% {
-    transform: translateX(var(--reach, 18%));
+  45% {
+    transform: translateX(-9%);
   }
 }
 @keyframes hurt {
-  50% {
-    transform: translateX(4%);
-    filter: brightness(2.4);
+  30% {
+    transform: translateX(var(--recoil));
   }
 }
-@keyframes shot {
-  from {
-    opacity: 1;
-    left: 24%;
+@keyframes shake {
+  15%,
+  60% {
+    transform: translate(-6px, 4px);
   }
-  to {
-    opacity: 1;
-    left: 66%;
+  35%,
+  80% {
+    transform: translate(6px, 0);
+  }
+}
+@keyframes shake-back {
+  20%,
+  70% {
+    transform: translate(4px, 3px);
+  }
+  45% {
+    transform: translate(-4px, 0);
   }
 }
 @keyframes damage {
@@ -236,12 +316,6 @@
   100% {
     opacity: 0;
     transform: translateY(-48px);
-  }
-}
-@keyframes faint {
-  to {
-    opacity: 0;
-    transform: translateY(30%) scale(0.7);
   }
 }
 @keyframes soft-blink {
@@ -304,6 +378,9 @@ dialog::backdrop {
   ::view-transition-new(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
+  }
+  .sprite {
+    animation: none;
   }
   *,
   ::before,

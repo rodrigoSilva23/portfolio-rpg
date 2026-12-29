@@ -28,7 +28,7 @@ export function CopyEmail({ email }: { email: string }) {
             setState("copyFailed");
           }
         }}
-        className="btn"
+        className="pixel-btn text-2xl"
       >
         {/* Os dois textos ocupam a mesma célula, então o botão não muda de largura. */}
         <span className="grid overflow-hidden text-center *:[grid-area:1/1]">

@@ -39,17 +39,19 @@ export default async function ProjectPage({ params }: Props) {
   const list = new Intl.ListFormat(locale === "pt" ? "pt-BR" : "en-US");
 
   return (
-    <Page section="projects" title={project.title[locale]} intro={project.summary[locale]} slug={slug}>
+    <Page section="projects" title={project.title[locale]} intro={project.summary[locale]} project={project}>
       <section>
-        <h2 className="display text-2xl">{t("flow")}</h2>
+        <h2 className="display text-4xl">{t("flow")}</h2>
         <ol className="mt-8 lg:flex">
           {project.flow.map((part, index) => (
-            <Reveal as="li" key={part.name.pt} delay={index * 0.08} className="relative flex-1 pb-8 pl-9 last:pb-0 lg:pt-9 lg:pr-6 lg:pb-0 lg:pl-0">
-              {index < project.flow.length - 1 && (
-                <span aria-hidden="true" className="absolute top-2 -bottom-2 left-[0.5625rem] w-0.5 bg-signal lg:top-[0.5625rem] lg:right-0 lg:bottom-auto lg:left-2 lg:h-0.5 lg:w-full" />
-              )}
-              <span aria-hidden="true" className="absolute top-1 left-0.5 size-4 rotate-45 bg-ink ring-4 ring-bg lg:top-0.5" />
-              <p className="text-lg leading-snug font-bold">{part.name[locale]}</p>
+            <Reveal as="li" key={part.name.pt} delay={index * 0.08} className="relative flex-1 pt-1 pb-10 pl-16 last:pb-2 lg:pt-16 lg:pr-6 lg:pb-0 lg:pl-0 lg:last:pb-0">
+              {/* A estrada desce no celular e segue para a direita em telas largas. */}
+              <span aria-hidden="true" className="road absolute inset-y-0 left-0 w-11 lg:hidden" />
+              <span aria-hidden="true" className="road-flat absolute inset-x-0 top-0 hidden h-11 lg:block" />
+              <span aria-hidden="true" className="label absolute top-2 left-2 grid size-7 place-items-center bg-[#ffe08a] text-[#160b28] shadow-[0_0_0_3px_#160b28,inset_0_-4px_0_#00000040]">
+                {index + 1}
+              </span>
+              <p className="display text-3xl">{part.name[locale]}</p>
               <p className="mt-1 text-muted">{part.does[locale]}</p>
             </Reveal>
           ))}
@@ -58,15 +60,15 @@ export default async function ProjectPage({ params }: Props) {
 
       <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_20rem] lg:gap-20">
         <section>
-          <h2 className="display text-2xl">{t("did")}</h2>
+          <h2 className="display text-4xl">{t("did")}</h2>
           <p className="mt-3 text-muted">
-            <Link href={jobUrl(job.id, locale)} className="link inline-block py-0.5 text-ink">
+            <Link href={jobUrl(job.id, locale)} className="label link inline-block py-0.5 text-ink">
               {job.role[locale]}, {job.shortName}
             </Link>
             <br />
             <Period start={job.start} end={job.end} />
           </p>
-          <ul className="mt-6 max-w-[65ch] list-disc space-y-3 pl-5 marker:text-signal">
+          <ul className="mt-6 max-w-[65ch] list-[square] space-y-3 pl-5 marker:text-signal">
             {job.highlights.map((item) => (
               <li key={item.pt}>{item[locale]}</li>
             ))}
@@ -80,7 +82,7 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </section>
         <section>
-          <h2 className="display text-2xl">{t("tech")}</h2>
+          <h2 className="display text-4xl">{t("tech")}</h2>
           <div className="mt-5">
             <SkillLinks ids={job.skills} />
           </div>
@@ -88,12 +90,12 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       {related.length > 0 && (
-        <Reveal as="section" className="mt-16 border-t-2 border-ink pt-8">
-          <h2 className="display text-2xl">{t("related")}</h2>
-          <ul className="mt-6 grid gap-8 lg:grid-cols-3">
+        <Reveal as="section" className="mt-16">
+          <h2 className="display text-4xl">{t("related")}</h2>
+          <ul className="mt-6 grid gap-6 lg:grid-cols-3">
             {related.map(({ other, shared }) => (
-              <li key={other.slug}>
-                <Link href={projectUrl(other.slug, locale)} className="link inline-block py-0.5 text-lg font-bold">
+              <li key={other.slug} className="panel px-5 py-5">
+                <Link href={projectUrl(other.slug, locale)} className="display link inline-block py-0.5 text-3xl">
                   {other.title[locale]}
                 </Link>
                 <p className="mt-1 text-muted">
@@ -105,7 +107,7 @@ export default async function ProjectPage({ params }: Props) {
         </Reveal>
       )}
       <p className="mt-14">
-        <Link href={sectionUrl("projects", locale)} className="link inline-block py-1 font-semibold">
+        <Link href={sectionUrl("projects", locale)} className="pixel-btn text-2xl">
           {t("all")}
         </Link>
       </p>

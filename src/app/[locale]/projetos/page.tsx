@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Page, ProjectTitle, SkillLinks } from "@/components/page";
 import { Reveal } from "@/components/reveal";
+import { BossSprite, Scene } from "@/components/sprite";
+import { regionFor } from "@/game/regions";
 import { getJob, projects } from "@/lib/content";
 import { pageLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
@@ -21,29 +23,31 @@ export default async function ProjectsPage({ params }: Props) {
   const t = await getTranslations("Projects");
   return (
     <Page section="projects" title={t("title")} intro={t("intro")}>
-      <ul className="border-t-2 border-ink">
-        {projects.map((project) => (
-          <Reveal
-            as="li"
-            key={project.slug}
-            className="group relative isolate grid gap-x-10 gap-y-4 border-b border-line-soft py-8 before:absolute before:inset-y-0 before:-inset-x-5 before:-z-10 before:bg-surface before:opacity-0 before:transition-opacity before:duration-200 after:absolute after:inset-y-0 after:-left-5 after:w-1 after:origin-top after:scale-y-0 after:bg-signal after:transition-transform after:duration-300 after:ease-out-soft hover:before:opacity-100 hover:after:scale-y-100 focus-within:after:scale-y-100 lg:grid-cols-[1fr_22rem]"
-          >
-            <div>
-              <h2 className="display text-2xl lg:text-3xl">
-                {/* O link cobre a linha inteira; as tecnologias ficam acima dele. */}
-                <Link href={projectUrl(project.slug, locale)} className="after:absolute after:inset-0">
-                  <ProjectTitle slug={project.slug}>
-                    <span className="link inline-block">{project.title[locale]}</span>
-                  </ProjectTitle>
-                </Link>
-              </h2>
-              <p className="mt-3 max-w-[60ch]">{project.summary[locale]}</p>
-            </div>
-            <div className="relative z-10 self-start">
-              <SkillLinks ids={getJob(project.jobId).skills} />
-            </div>
-          </Reveal>
-        ))}
+      <ul className="grid gap-6">
+        {projects.map((project) => {
+          const { boss } = regionFor(project.jobId);
+          return (
+            <Reveal as="li" key={project.slug} className="group panel relative grid transition-transform duration-200 hover:-translate-y-1 hover:[--frame:var(--signal)] md:grid-cols-[18rem_1fr]">
+              <Scene place={project.jobId} className="grid min-h-44 place-items-end justify-center border-(--frame) pb-3 max-md:border-b-4 md:border-r-4 [--horizon:calc(100%-3.5rem)]">
+                <BossSprite skill={boss.skill} />
+              </Scene>
+              <div className="px-5 py-6 sm:px-8">
+                <h2 className="display text-4xl">
+                  {/* O link cobre o cartão inteiro; as tecnologias ficam acima dele. */}
+                  <Link href={projectUrl(project.slug, locale)} className="after:absolute after:inset-0">
+                    <ProjectTitle slug={project.slug}>
+                      <span className="link inline-block">{project.title[locale]}</span>
+                    </ProjectTitle>
+                  </Link>
+                </h2>
+                <p className="mt-3 max-w-[60ch]">{project.summary[locale]}</p>
+                <div className="relative z-10 mt-5 w-fit">
+                  <SkillLinks ids={getJob(project.jobId).skills} />
+                </div>
+              </div>
+            </Reveal>
+          );
+        })}
       </ul>
     </Page>
   );

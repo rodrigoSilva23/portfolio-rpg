@@ -1,93 +1,144 @@
-import { outline, rect, type Ctx } from "./pixels";
+import type { Pixels, Ramp } from "./pixels";
 
-export const HERO = { width: 28, height: 38 };
-export type HeroPose = "idle" | "walk" | "cast";
+export const HERO = { width: 48, height: 64 };
+export type HeroPose = "idle" | "walk" | "cast" | "hurt" | "win";
 
-const skin = "#a56b45";
-const skinDark = "#7e4c30";
-const hair = "#2b1c1a";
-const fade = "#5b3a2b";
-const polo = "#3563e0";
-const poloDark = "#2443a8";
-const poloLight = "#5b87f5";
-const trousers = "#454f86";
-const trousersDark = "#343c6b";
-const shoe = "#c9935c";
+const skin: Ramp = ["#5e3524", "#7e4c30", "#9a603c", "#b07449", "#c68c5c"];
+const hair: Ramp = ["#120a0e", "#1f1416", "#2f2020", "#46312c"];
+const polo: Ramp = ["#16296f", "#2443a8", "#2f59cf", "#4474ee", "#79a1ff"];
+const trousers: Ramp = ["#1f2448", "#2e3563", "#3f4880", "#56619c"];
+const shoes: Ramp = ["#7a4c2c", "#a87040", "#cf9a62", "#ecc48c"];
+const edge = "#160b28";
 
-/** Protagonista em três quartos, olhando para a direita. */
-export function drawHero(ctx: Ctx, frame: number, pose: HeroPose) {
+type Joint = [number, number];
+
+/**
+ * Protagonista em três quartos, olhando para a direita.
+ * Em `cast`, os quadros 0 a 4 preparam o golpe e os seguintes o soltam.
+ */
+export function drawHero(p: Pixels, frame: number, pose: HeroPose) {
   const walk = pose === "walk";
-  const stride = walk ? [0, 3, 0, -3][frame % 4] : 0;
-  const bob = walk ? (frame % 2 ? 1 : 0) : frame % 8 === 7 ? 1 : 0;
-  const px = (color: string, x: number, y: number, w = 1, h = 1) => rect(ctx, color, x + 2, y + 2 + bob, w, h);
-  const leg = (color: string, x: number, shift: number) => {
-    const lift = shift < 0 ? 1 : 0;
-    rect(ctx, color, x + 2, 27, 5, 4);
-    rect(ctx, color, x + 2 + Math.sign(shift), 30, 5, 2);
-    rect(ctx, color, x + 2 + shift, 31, 4, 3 - lift);
-    rect(ctx, shoe, x + 2 + shift, 34 - lift, 6, 2);
+  const cycle = (frame / 8) * Math.PI * 2;
+  const breath = Math.round(Math.sin(frame * 0.35) * 0.6 + 0.4);
+  const bob = walk ? Math.round(Math.abs(Math.sin(cycle)) * -2) + 1 : pose === "win" ? -Math.round(Math.abs(Math.sin(frame * 0.5)) * 2) : breath;
+  const charging = pose === "cast" && frame < 5;
+  const casting = pose === "cast" && frame >= 5 && frame < 16;
+  const lean = charging ? -2 : casting ? 2 : pose === "hurt" ? -3 : 0;
+  const cx = 23 + lean;
+  const y = bob + (pose === "hurt" ? 1 : 0);
+
+  const leg = (hip: number, phase: number, shade: Ramp) => {
+    const swing = walk ? Math.sin(phase) * 7 : 0;
+    const lift = walk ? Math.max(0, Math.cos(phase)) * 4 : 0;
+    const spread = casting ? (hip > 22 ? 5 : -4) : charging ? (hip > 22 ? 3 : -3) : pose === "hurt" ? (hip > 22 ? 3 : -2) : 0;
+    const foot: Joint = [hip + swing + spread, 57 - lift];
+    p.part(edge, (q) => {
+      q.limb(shade, [[hip + lean / 2, 43 + y, 4], [hip + (swing + spread) * 0.6 + (lift ? 1.5 : 0), 50 - lift / 2, 3.6], [foot[0], foot[1] - 1, 3]]);
+      q.ball(shoes, foot[0] + 2, foot[1] + 2, 5.2, 2.4, undefined, 2.6);
+      q.rect("#f4ead8", foot[0] - 3, foot[1] + 4, 11, 1);
+    });
   };
+  const arm = (shoulder: Joint, elbow: Joint, hand: Joint, watch: boolean) =>
+    p.part(edge, (q) => {
+      q.limb(skin, [[...shoulder, 2.8], [...elbow, 2.7], [...hand, 2.2]]);
+      q.ball(skin, hand[0], hand[1], 2.9, 2.8);
+      const cuff: Joint = [shoulder[0] + (elbow[0] - shoulder[0]) * 0.55, shoulder[1] + (elbow[1] - shoulder[1]) * 0.55];
+      q.limb(polo, [[...shoulder, 3.9], [...cuff, 3.7]]);
+      if (!watch) return;
+      const [wx, wy] = [elbow[0] + (hand[0] - elbow[0]) * 0.62, elbow[1] + (hand[1] - elbow[1]) * 0.62];
+      q.rect("#cfd6ea", wx - 2, wy - 1, 5, 3);
+      q.rect("#28304c", wx - 1, wy, 2);
+    });
 
   // Braço e perna de trás
-  const swing = Math.sign(stride) * 2;
-  if (pose === "cast") {
-    px(poloDark, 17, 15, 4, 4);
-    px(skinDark, 20, 14, 4, 3);
-    px(skin, 23, 12, 2, 4);
-  } else {
-    px(poloDark, 17, 16, 3, 4);
-    px(skinDark, 17 - swing / 2, 20, 2, 4);
-  }
-  leg(trousersDark, 12, -stride);
-  leg(trousers, 7, stride);
+  const swing = walk ? Math.sin(cycle) * 6 : 0;
+  const back: Joint = [cx + 8, 32 + y];
+  if (charging) arm(back, [cx + 12, 37 + y], [cx + 6, 40 + y], false);
+  else if (casting) arm(back, [cx + 14, 31 + y], [cx + 17, 28 + y], false);
+  else if (pose === "win") arm(back, [cx + 14, 28 + y], [cx + 15, 20 + y], false);
+  else if (pose === "hurt") arm(back, [cx + 13, 34 + y], [cx + 15, 28 + y], false);
+  else arm(back, [cx + 9 + swing * 0.4, 38 + y], [cx + 10 + swing, 42 + y], false);
+  leg(27, cycle + Math.PI, trousers.slice(0, 3));
+  leg(19, cycle, trousers);
 
-  // Tronco
-  px(polo, 6, 15, 13, 9);
-  px(poloLight, 7, 16, 2, 5);
-  px(poloDark, 17, 17, 2, 7);
-  px(poloDark, 6, 23, 13);
-  px(skin, 11, 14, 4, 3);
-  px(poloDark, 9, 14, 2, 3);
-  px(poloDark, 15, 14, 2, 3);
-  px(poloDark, 13, 17, 1, 3);
-  px("#120c1c", 7, 24, 11, 2);
-  px("#e4e9f5", 12, 24, 3, 2);
+  // Tronco: polo com gola, botões e cinto
+  p.part(edge, (q) => {
+    q.limb(skin, [[cx + 1, 25 + y, 4], [cx + 1, 30 + y, 4]]);
+    q.limb(polo, [[cx - 1, 32.5 + y, 8.6], [cx, 38 + y, 8.2]], (x, py) => ((x * 2 + py) % 11 === 0 ? -0.12 : 0));
+    q.rect("#241a22", cx - 7, 43 + y, 15, 2);
+    q.rect("#e8edf8", cx + 1, 43 + y, 3, 2);
+    q.poly(skin[2], [[cx - 1, 27 + y], [cx + 6, 27 + y], [cx + 3, 31 + y]]);
+    q.poly(polo[4], [[cx - 5, 27 + y], [cx - 1, 27 + y], [cx + 1, 31 + y], [cx - 3, 31 + y]]);
+    q.poly(polo[3], [[cx + 6, 27 + y], [cx + 9, 28 + y], [cx + 7, 31 + y], [cx + 4, 31 + y]]);
+    q.line(polo[0], cx + 3, 32 + y, cx + 3, 36 + y);
+    q.dot("#dfe8ff", cx + 3, 33 + y);
+    q.dot("#dfe8ff", cx + 3, 35 + y);
+  });
+  for (let i = -7; i <= 7; i++) for (let j = 45; j < 48; j++) if (p.solid(cx + i, j + y)) p.tone(trousers, 0.62 - i * 0.04, cx + i, j + y);
 
   // Cabeça
-  px(skin, 6, 3, 13, 11);
-  px(skin, 7, 14, 11);
-  px(hair, 7, 0, 10);
-  px(hair, 6, 1, 13);
-  px(hair, 5, 2, 14, 2);
-  px(hair, 5, 4, 3, 2);
-  px("#46302a", 9, 1, 5);
-  px(fade, 5, 6, 2, 2);
-  px(skin, 4, 7, 2, 3);
-  px(skinDark, 5, 8);
-  px(hair, 10, 6, 3);
-  px(hair, 15, 6, 3);
-  const blink = frame % 24 === 23;
-  px(blink ? skinDark : "#ffffff", 10, 8, 3, 1);
-  px(blink ? skinDark : "#ffffff", 15, 8, 3, 1);
-  if (!blink) {
-    px(hair, 11, 7, 2, 2);
-    px(hair, 16, 7, 2, 2);
-  }
-  px(skinDark, 14, 9, 2);
-  // Barba, bigode e sorriso
-  px(fade, 6, 9, 2, 2);
-  px(hair, 7, 11, 2, 3);
-  px(hair, 9, 10, 9);
-  px(hair, 18, 10, 1, 3);
-  px(hair, 8, 13, 10, 2);
-  px("#ffffff", 11, 11, 6);
-  px("#c4685c", 12, 12, 4);
+  const [hx, hy] = [cx + 1 + (casting ? 1 : 0), 16 + y + (charging ? 1 : 0)];
+  p.part(edge, (q) => {
+    q.ball(skin, hx, hy, 11.5, 12, undefined, 2.5);
+    // Corte baixo, com degradê nas laterais
+    for (let j = -13; j <= 3; j++)
+      for (let i = -12; i <= 12; i++) {
+        if (!q.solid(hx + i, hy + j)) continue;
+        const front = i > 9 ? -4 : -5.5 - (i > 8 ? 1 : 0) - (i < 0 ? 0 : i * 0.08);
+        const side = i < -5 - Math.max(0, j) * 0.5;
+        if (j < front) q.tone(hair, 0.62 - (j + 13) * 0.02 - i * 0.03 + (((i + 40) * 3 + (j + 20) * 5) % 7 === 0 ? 0.3 : 0), hx + i, hy + j);
+        else if (side && j < 2) q.tone(["#1f1416", "#3a2520", "#5e3c2c"], (j + 5) / 7, hx + i, hy + j, 1);
+      }
+    q.poly(hair[1], [[hx - 10, hy - 9], [hx - 5, hy - 13], [hx + 6, hy - 13], [hx + 10, hy - 9], [hx + 9, hy - 6], [hx - 9, hy - 6]], undefined);
+    for (let i = -8; i < 9; i += 3) q.line(hair[3], hx + i, hy - 11 + (Math.abs(i) > 5 ? 1 : 0), hx + i + 2, hy - 11 + (Math.abs(i) > 5 ? 1 : 0));
+    for (let i = -8; i < 9; i += 4) q.dot(hair[2], hx + i + 1, hy - 8);
+    // Orelha
+    q.ball(skin, hx - 9, hy + 2, 2.4, 3.2);
+    q.rect(skin[0], hx - 9, hy + 1, 1, 3);
+    // Barba cheia, bem desenhada
+    for (let j = 3; j <= 12; j++)
+      for (let i = -9; i <= 12; i++) {
+        if (!q.solid(hx + i, hy + j)) continue;
+        const jaw = i < -4 ? j > 3 : j > 7 - (i > 9 ? 2 : 0);
+        const moustache = j >= 5 && j <= 6 && i >= -1 && i <= 9;
+        const sides = j > 5 && (i < 0 || i > 8);
+        if (jaw || moustache || sides) q.tone(hair, 0.5 - (j - 4) * 0.045 - (i + 9) * 0.008 + ((i * 5 + j * 3) % 6 === 0 ? 0.25 : 0), hx + i, hy + j);
+      }
+    // Sorriso
+    const smile = pose !== "hurt";
+    q.rect(smile ? "#7c2f35" : "#3a1520", hx + 1, hy + 7, 7, smile ? 3 : 2);
+    q.rect("#ffffff", hx + 1, hy + 7, 7, 1);
+    if (smile) q.rect("#d97a70", hx + 3, hy + 9, 3);
+    // Nariz
+    q.rect(skin[4], hx + 4, hy, 1, 3);
+    q.rect(skin[1], hx + 3, hy + 4, 4);
+    q.rect(skin[4], hx + 5, hy + 3, 2);
+    // Sobrancelhas e olhos
+    const blink = pose === "hurt" || frame % 34 > 31;
+    [[-3, 5], [7, 4]].forEach(([ex, w]) => {
+      const angry = pose === "cast" ? 1 : 0;
+      q.rect(hair[1], hx + ex, hy - 4 + (ex < 0 ? 0 : angry), w, 1);
+      q.rect(hair[1], hx + ex + (ex < 0 ? 1 : 0), hy - 3, w - 1, 1);
+      if (blink) return q.rect(skin[0], hx + ex, hy, w, 1);
+      q.rect("#ffffff", hx + ex, hy - 1, w, 3);
+      q.rect(skin[0], hx + ex, hy - 2, w, 1);
+      q.rect("#2a140e", hx + ex + w - 2, hy - 1, 2, 3);
+    });
+  });
 
   // Braço da frente, com o relógio
-  px(polo, 4, 15, 4, 5);
-  px(poloDark, 4, 19, 4);
-  px(skin, 4 + swing, 20, 3, 4);
-  px("#e4e9f5", 4 + swing, 22, 3);
-  px(skin, 4 + swing, 23, 3, 2);
-  outline(ctx);
+  const front: Joint = [cx - 8, 32 + y];
+  if (charging) arm(front, [cx - 11, 38 + y], [cx - 1, 40 + y], true);
+  else if (casting) arm(front, [cx + 2, 34 + y], [cx + 13, 32 + y], true);
+  else if (pose === "win") arm(front, [cx - 13, 37 + y], [cx - 7, 41 + y], true);
+  else if (pose === "hurt") arm(front, [cx - 13, 35 + y], [cx - 12, 41 + y], true);
+  else arm(front, [cx - 10 - swing * 0.4, 38 + y], [cx - 9 - swing, 43 + y], true);
+
+  if (charging) {
+    // Energia que se junta entre as mãos
+    const r = 1 + frame;
+    p.disc("#8200da", cx + 3, 41 + y, r + 1);
+    p.disc("#c07eff", cx + 3, 41 + y, r);
+    p.disc("#ffffff", cx + 3, 41 + y, r / 2);
+  }
 }

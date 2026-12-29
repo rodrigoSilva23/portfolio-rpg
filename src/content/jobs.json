@@ -66,6 +66,9 @@
     "start": "2025-12",
     "end": null,
     "skills": [
+      "generative-ai",
+      "gemini",
+      "ocr",
       "laravel",
       "php",
       "python",
@@ -82,8 +85,8 @@
     ],
     "highlights": [
       {
-        "pt": "Soluções de automação e conferência inteligente de documentos.",
-        "en": "Automation and intelligent document checking solutions."
+        "pt": "Análise e conferência de documentos com OCR e Gemini, para dar conta do volume de processos.",
+        "en": "Document analysis and checking with OCR and Gemini, to keep up with the volume of processes."
       },
       {
         "pt": "Endpoints REST em Laravel para integrar dados entre os módulos do sistema.",

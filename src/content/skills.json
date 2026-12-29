@@ -1,5 +1,58 @@
 [
   {
+    "id": "generative-ai",
+    "name": {
+      "pt": "IA generativa",
+      "en": "Generative AI"
+    },
+    "group": "ai",
+    "aliases": [
+      "ia",
+      "ai",
+      "inteligência artificial",
+      "artificial intelligence",
+      "llm",
+      "genai"
+    ]
+  },
+  {
+    "id": "gemini",
+    "name": {
+      "pt": "Gemini",
+      "en": "Gemini"
+    },
+    "group": "ai",
+    "aliases": [
+      "google gemini"
+    ]
+  },
+  {
+    "id": "ocr",
+    "name": {
+      "pt": "OCR",
+      "en": "OCR"
+    },
+    "group": "ai",
+    "aliases": [
+      "reconhecimento de texto",
+      "leitura de documentos",
+      "text recognition"
+    ]
+  },
+  {
+    "id": "rag",
+    "name": {
+      "pt": "RAG",
+      "en": "RAG"
+    },
+    "group": "ai",
+    "aliases": [
+      "chatbot",
+      "chat bot",
+      "retrieval augmented generation"
+    ]
+  },
+  {
     "id": "nodejs",
     "name": {
       "pt": "Node.js",

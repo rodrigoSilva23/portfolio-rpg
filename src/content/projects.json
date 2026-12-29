@@ -62,8 +62,8 @@
       "en": "Document checking"
     },
     "summary": {
-      "pt": "Automação da SmartWork que confere documentos em tarefas agendadas e mostra o andamento aos usuários.",
-      "en": "SmartWork automation that checks documents in scheduled tasks and shows users the progress."
+      "pt": "Automação da SmartWork que lê documentos com OCR, analisa o conteúdo com Gemini em tarefas agendadas e mostra o andamento aos usuários.",
+      "en": "SmartWork automation that reads documents with OCR, analyzes them with Gemini in scheduled tasks and shows users the progress."
     },
     "flow": [
       {
@@ -94,6 +94,16 @@
         "does": {
           "pt": "Tarefas periódicas em Python",
           "en": "Periodic tasks in Python"
+        }
+      },
+      {
+        "name": {
+          "pt": "OCR e Gemini",
+          "en": "OCR and Gemini"
+        },
+        "does": {
+          "pt": "Leitura e análise dos documentos",
+          "en": "Document reading and analysis"
         }
       }
     ],

@@ -18,7 +18,8 @@
         "log": {
           "pt": "Rodrigo criou novas páginas com React. Acerto em cheio!",
           "en": "Rodrigo built new pages with React. Direct hit!"
-        }
+        },
+        "fx": "pages"
       },
       {
         "name": {
@@ -28,7 +29,8 @@
         "log": {
           "pt": "Rodrigo otimizou homepages e landing pages. React ficou mais leve!",
           "en": "Rodrigo optimized homepages and landing pages. React got lighter!"
-        }
+        },
+        "fx": "bolt"
       },
       {
         "name": {
@@ -38,7 +40,8 @@
         "log": {
           "pt": "Rodrigo lançou novas funcionalidades nos produtos da empresa. Golpe crítico!",
           "en": "Rodrigo shipped new features in the company's products. Critical hit!"
-        }
+        },
+        "fx": "rocket"
       }
     ],
     "attacks": [
@@ -71,7 +74,8 @@
         "log": {
           "pt": "Rodrigo criou aplicativos com Laravel e CodeIgniter. A forja tremeu!",
           "en": "Rodrigo built applications with Laravel and CodeIgniter. The forge shook!"
-        }
+        },
+        "fx": "blocks"
       },
       {
         "name": {
@@ -81,7 +85,8 @@
         "log": {
           "pt": "Rodrigo fez as interfaces mobile com Flutter. Golpe aéreo!",
           "en": "Rodrigo built the mobile interfaces with Flutter. Aerial strike!"
-        }
+        },
+        "fx": "phones"
       },
       {
         "name": {
@@ -91,7 +96,8 @@
         "log": {
           "pt": "Rodrigo pôs os dados da operação em MySQL. Golpe crítico!",
           "en": "Rodrigo put the operations data in MySQL. Critical hit!"
-        }
+        },
+        "fx": "data"
       }
     ],
     "attacks": [
@@ -124,7 +130,8 @@
         "log": {
           "pt": "Rodrigo criou aplicativos web com PHP e Adianti. Em cheio!",
           "en": "Rodrigo built web applications with PHP and Adianti. Direct hit!"
-        }
+        },
+        "fx": "pages"
       },
       {
         "name": {
@@ -134,7 +141,8 @@
         "log": {
           "pt": "Rodrigo revisou o código da equipe. A defesa do PHP caiu!",
           "en": "Rodrigo reviewed the team's code. PHP's defense dropped!"
-        }
+        },
+        "fx": "slash"
       },
       {
         "name": {
@@ -144,7 +152,8 @@
         "log": {
           "pt": "Rodrigo organizou os projetos com Scrum. Golpe crítico!",
           "en": "Rodrigo organized the projects with Scrum. Critical hit!"
-        }
+        },
+        "fx": "cards"
       }
     ],
     "attacks": [
@@ -177,7 +186,8 @@
         "log": {
           "pt": "Rodrigo integrou plataformas com APIs REST e mensageria. Em cheio!",
           "en": "Rodrigo integrated platforms with REST APIs and messaging. Direct hit!"
-        }
+        },
+        "fx": "links"
       },
       {
         "name": {
@@ -187,7 +197,8 @@
         "log": {
           "pt": "Rodrigo criou microsserviços com Java e PHP. Ataque múltiplo!",
           "en": "Rodrigo built microservices with Java and PHP. Multi-attack!"
-        }
+        },
+        "fx": "swarm"
       },
       {
         "name": {
@@ -197,7 +208,8 @@
         "log": {
           "pt": "Rodrigo processou dados em tempo real. Golpe crítico!",
           "en": "Rodrigo processed data in real time. Critical hit!"
-        }
+        },
+        "fx": "stream"
       }
     ],
     "attacks": [
@@ -230,7 +242,8 @@
         "log": {
           "pt": "Rodrigo criou endpoints em Laravel com dados estruturados. Em cheio!",
           "en": "Rodrigo created Laravel endpoints with structured data. Direct hit!"
-        }
+        },
+        "fx": "beam"
       },
       {
         "name": {
@@ -240,7 +253,8 @@
         "log": {
           "pt": "Rodrigo agendou a sincronização dos dados. Ataque contínuo!",
           "en": "Rodrigo scheduled the data sync. Continuous attack!"
-        }
+        },
+        "fx": "clock"
       },
       {
         "name": {
@@ -250,7 +264,8 @@
         "log": {
           "pt": "Rodrigo coletou dados acadêmicos de fontes externas. Golpe crítico!",
           "en": "Rodrigo collected academic data from external sources. Critical hit!"
-        }
+        },
+        "fx": "web"
       }
     ],
     "attacks": [
@@ -283,7 +298,8 @@
         "log": {
           "pt": "Rodrigo ligou os serviços por eventos. O golem perdeu o ritmo!",
           "en": "Rodrigo connected the services through events. The golem lost its rhythm!"
-        }
+        },
+        "fx": "stream"
       },
       {
         "name": {
@@ -293,7 +309,8 @@
         "log": {
           "pt": "Rodrigo criou APIs REST com NestJS para o Next.js. Em cheio!",
           "en": "Rodrigo built REST APIs with NestJS for Next.js. Direct hit!"
-        }
+        },
+        "fx": "beam"
       },
       {
         "name": {
@@ -303,7 +320,8 @@
         "log": {
           "pt": "Rodrigo levou o app para iOS e Android. Golpe crítico!",
           "en": "Rodrigo took the app to iOS and Android. Critical hit!"
-        }
+        },
+        "fx": "phones"
       }
     ],
     "attacks": [
@@ -324,19 +342,20 @@
       "en": "Elder Serpent"
     },
     "intro": {
-      "pt": "Entre as luzes de neon, Python se desenrola. É o último boss!",
-      "en": "Among the neon lights, Python uncoils. This is the final boss!"
+      "pt": "Entre as luzes de neon, Python se desenrola e fecha a avenida!",
+      "en": "Among the neon lights, Python uncoils and blocks the avenue!"
     },
     "moves": [
       {
         "name": {
-          "pt": "Conferir documentos",
-          "en": "Check documents"
+          "pt": "Telas em React",
+          "en": "React screens"
         },
         "log": {
-          "pt": "Rodrigo automatizou a conferência de documentos. Em cheio!",
-          "en": "Rodrigo automated document checking. Direct hit!"
-        }
+          "pt": "Rodrigo criou interfaces em React para acompanhar os processos. Em cheio!",
+          "en": "Rodrigo built React interfaces to follow each process. Direct hit!"
+        },
+        "fx": "pages"
       },
       {
         "name": {
@@ -346,7 +365,8 @@
         "log": {
           "pt": "Rodrigo agendou tarefas com Celery Beat. Ataque periódico!",
           "en": "Rodrigo scheduled tasks with Celery Beat. Periodic attack!"
-        }
+        },
+        "fx": "clock"
       },
       {
         "name": {
@@ -354,9 +374,10 @@
           "en": "Join with Laravel"
         },
         "log": {
-          "pt": "Rodrigo integrou o backend em Laravel aos serviços assíncronos. Golpe final!",
-          "en": "Rodrigo integrated the Laravel backend with the asynchronous services. Final blow!"
-        }
+          "pt": "Rodrigo integrou o backend em Laravel aos serviços assíncronos. Golpe crítico!",
+          "en": "Rodrigo integrated the Laravel backend with the asynchronous services. Critical hit!"
+        },
+        "fx": "fusion"
       }
     ],
     "attacks": [
@@ -369,5 +390,79 @@
         "en": "Python asked: which virtual environment are you in?"
       }
     ]
+  },
+  "oraculo": {
+    "skill": "generative-ai",
+    "place": {
+      "name": {
+        "pt": "Oráculo",
+        "en": "Oracle"
+      },
+      "title": {
+        "pt": "Santuário do Oráculo",
+        "en": "Shrine of the Oracle"
+      },
+      "hint": {
+        "pt": "Vença o boss com o que foi feito com IA.",
+        "en": "Beat the boss with real AI work."
+      }
+    },
+    "title": {
+      "pt": "Oráculo de Mil Respostas",
+      "en": "Oracle of a Thousand Answers"
+    },
+    "intro": {
+      "pt": "Um olho se abre no cristal. A IA guarda o último portão. É o boss final!",
+      "en": "An eye opens inside the crystal. AI guards the last gate. This is the final boss!"
+    },
+    "moves": [
+      {
+        "name": {
+          "pt": "OCR com Gemini",
+          "en": "OCR with Gemini"
+        },
+        "log": {
+          "pt": "Rodrigo leu os documentos com OCR e analisou o conteúdo com Gemini. Em cheio!",
+          "en": "Rodrigo read the documents with OCR and analyzed them with Gemini. Direct hit!"
+        },
+        "fx": "scan"
+      },
+      {
+        "name": {
+          "pt": "Chatbot com RAG",
+          "en": "RAG chatbot"
+        },
+        "log": {
+          "pt": "Rodrigo criou um chatbot com RAG. Agora toda resposta tem contexto!",
+          "en": "Rodrigo built a chatbot with RAG. Now every answer has context!"
+        },
+        "fx": "rag"
+      },
+      {
+        "name": {
+          "pt": "Processos em volume",
+          "en": "Processes at volume"
+        },
+        "log": {
+          "pt": "Rodrigo automatizou a análise de um volume de processos. Golpe final!",
+          "en": "Rodrigo automated the analysis of a whole volume of processes. Final blow!"
+        },
+        "fx": "check"
+      }
+    ],
+    "attacks": [
+      {
+        "pt": "O Oráculo alucinou uma biblioteca que não existe!",
+        "en": "The Oracle hallucinated a library that does not exist!"
+      },
+      {
+        "pt": "O Oráculo esqueceu o começo da conversa! Que contexto curto.",
+        "en": "The Oracle forgot how the conversation started! What a short context."
+      }
+    ],
+    "story": {
+      "pt": "Não disputo com a IA, trabalho com ela: OCR e Gemini leem os documentos, e o RAG dá contexto ao chatbot.",
+      "en": "I don't compete with AI, I work with it: OCR and Gemini read the documents, and RAG gives the chatbot context."
+    }
   }
 }

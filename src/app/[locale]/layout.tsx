@@ -7,6 +7,7 @@ import { MotionProvider } from "@/components/motion-provider";
 import { routing } from "@/i18n/routing";
 import { profile } from "@/lib/content";
 import { pageLocale } from "@/lib/locale";
+import { pixelFont } from "@/game/font";
 import { archivo } from "../fonts";
 import "../globals.css";
 
@@ -39,7 +40,7 @@ document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(pr
 export default async function LocaleLayout({ children, params }: Props) {
   const locale = await pageLocale(params);
   return (
-    <html lang={locale === "pt" ? "pt-BR" : "en"} className={archivo.variable} suppressHydrationWarning>
+    <html lang={locale === "pt" ? "pt-BR" : "en"} className={`${archivo.variable} ${pixelFont.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

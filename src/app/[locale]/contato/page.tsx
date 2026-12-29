@@ -19,18 +19,20 @@ export default async function ContactPage({ params }: Props) {
   const t = await getTranslations("Contact");
   return (
     <Page section="contact" title={t("title")} intro={t("intro")}>
-      <a href={`mailto:${profile.email}`} className="link inline-block max-w-full text-[clamp(1.2rem,4.2vw,2.75rem)] font-bold break-words">
-        {profile.email}
-      </a>
-      <div className="mt-6">
-        <CopyEmail email={profile.email} />
+      <div className="panel px-5 py-8 sm:px-10 sm:py-10">
+        <a href={`mailto:${profile.email}`} className="display link inline-block max-w-full text-[clamp(1.25rem,6vw,4rem)] break-words">
+          {profile.email}
+        </a>
+        <div className="mt-8">
+          <CopyEmail email={profile.email} />
+        </div>
       </div>
-      <dl className="mt-14 max-w-2xl border-t-2 border-ink">
+      <dl className="mt-10 grid gap-6 sm:grid-cols-2">
         {profile.links.map((link) => (
-          <div key={link.url} className="grid gap-x-8 items-baseline border-b border-line-soft py-3 sm:grid-cols-[10rem_1fr]">
-            <dt className="font-bold">{link.label}</dt>
+          <div key={link.url} className="panel px-5 py-5 sm:px-8">
+            <dt className="display text-3xl">{link.label}</dt>
             <dd>
-              <a href={link.url} rel="me noopener" target="_blank" className="link inline-block py-1">{link.handle}</a>
+              <a href={link.url} rel="me noopener" target="_blank" className="link inline-block py-1 break-all">{link.handle}</a>
             </dd>
           </div>
         ))}

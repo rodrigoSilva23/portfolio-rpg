@@ -113,6 +113,9 @@ export function ask(question: string): Answer {
     }
   }
 
+  // Tecnologia que não está ligada a um trabalho: a página Stack a apresenta.
+  if (filters.some((t) => t.type === "skill")) return { kind: "section", section: "stack" };
+
   // Seções mais específicas (contato, formação) vencem "projetos" e "experiência".
   const wanted = terms.filter((t) => t.type === "section");
   const section = wanted.find((t) => t.id === "contact") ?? wanted.find((t) => t.education) ?? wanted[0];

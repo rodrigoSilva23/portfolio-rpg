@@ -5,11 +5,9 @@ import { ViewTransition } from "react";
 import { AskBar } from "@/components/ask-bar";
 import { Journey } from "@/components/game/journey";
 import { Footer } from "@/components/footer";
-import { Glyph } from "@/components/glyph";
 import { Reveal } from "@/components/reveal";
-import { SynapseLine } from "@/components/synapse-line";
+import { HeroSprite, Item, Scene } from "@/components/sprite";
 import { jobs, profile, projects, skillGroups, skills } from "@/lib/content";
-import { pixelFont } from "@/game/font";
 import { pageLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 import { jobUrl, projectUrl, sectionUrl, type SectionId } from "@/lib/routes";
@@ -51,43 +49,48 @@ export default async function HomePage({ params }: Props) {
       <div>
         <main id="conteudo">
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
-          <div className={`pixel-type ${pixelFont.className}`}>
+          <div className="pixel-type font-pixel">
             <Journey />
           </div>
           <section aria-label={journey("summary")}>
-            <div className="mx-auto max-w-6xl gap-14 px-5 pt-14 pb-20 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:pt-12 lg:px-8">
-              <div className="self-start md:sticky md:top-36">
-                <h1 className="display text-[clamp(2.25rem,11vw,4rem)] md:text-[clamp(2.25rem,5.2vw,4rem)]">{profile.name}</h1>
-                <p className="mt-3 text-lg text-muted">
-                  {profile.role[locale]}, {profile.city}
-                </p>
-                <p className="mt-5 mb-8 max-w-[60ch]">{profile.summary[locale]}</p>
-                <AskBar />
+            <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-5 pt-14 pb-20 lg:grid-cols-[23rem_minmax(0,1fr)] lg:px-8">
+              {/* Ficha do personagem */}
+              <div className="self-start lg:sticky lg:top-24">
+                <div className="panel">
+                  <Scene place="smartwork" className="grid h-52 place-items-end justify-center pb-3 [--horizon:80%]">
+                    <HeroSprite className="[--s:3]" />
+                  </Scene>
+                  <div className="border-t-4 border-(--frame) px-5 py-6">
+                    <h1 className="display text-5xl">{profile.name}</h1>
+                    <p className="label mt-3 text-muted">
+                      {profile.role[locale]}, {profile.city}
+                    </p>
+                    <p className="mt-4">{profile.summary[locale]}</p>
+                  </div>
+                </div>
+                <div className="mt-6">
+                  <AskBar />
+                </div>
               </div>
-              <div className="mt-12 md:mt-0">
-                <SynapseLine>
-                  <ul className="space-y-12">
-                    {branches.map((branch) => (
-                      <Reveal as="li" key={branch.id} className="relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-5">
-                        <Glyph section={branch.id} className="size-11" />
-                        <div>
-                          <h2 className="display text-2xl leading-[2.75rem]">
-                            <Link href={sectionUrl(branch.id, locale)} className="block hover:text-signal">{nav(branch.id)}</Link>
-                          </h2>
-                          <ul className="mt-1">
-                            {branch.items.map((item) => (
-                              <li key={item.url} className="group relative">
-                                <span aria-hidden="true" className="absolute top-1/2 -left-[3.0625rem] size-2.5 -translate-y-1/2 rotate-45 border-2 border-ink bg-bg transition-transform duration-200 ease-out-soft group-hover:scale-140 group-hover:border-signal group-hover:bg-signal" />
-                                <Link href={item.url} className="block py-2 break-words transition-transform duration-200 ease-out-soft group-hover:translate-x-1">{item.label}</Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </Reveal>
-                    ))}
-                  </ul>
-                </SynapseLine>
-              </div>
+              <ul className="grid grid-cols-[minmax(0,1fr)] content-start gap-6 sm:grid-cols-2">
+                {branches.map((branch) => (
+                  <Reveal as="li" key={branch.id} className="panel px-5 py-5">
+                    <h2 className="display text-4xl">
+                      <Link href={sectionUrl(branch.id, locale)} className="flex items-center gap-3 hover:text-signal">
+                        <Item id={branch.id} className="[--s:1.5]" />
+                        {nav(branch.id)}
+                      </Link>
+                    </h2>
+                    <ul className="label mt-3">
+                      {branch.items.map((item) => (
+                        <li key={item.url}>
+                          <Link href={item.url} className="menu-item block py-1.5 pl-5 wrap-anywhere hover:text-signal">{item.label}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+                ))}
+              </ul>
             </div>
           </section>
         </main>

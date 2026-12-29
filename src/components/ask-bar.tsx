@@ -10,10 +10,10 @@ export function AskBar() {
     <button
       type="button"
       onClick={openPalette}
-      className="press flex w-full items-center justify-between gap-4 border-2 border-ink bg-surface px-5 py-3 text-left hover:border-signal hover:shadow-glow"
+      className="press panel label flex w-[calc(100%-8px)] items-center justify-between gap-4 px-4 py-3 text-left hover:[--frame:var(--signal)]"
     >
       <span>{t("open")}</span>
-      <kbd className="hidden shrink-0 font-sans text-sm text-muted lg:inline">Ctrl K</kbd>
+      <kbd className="hidden shrink-0 font-[inherit] text-xl text-muted lg:inline">Ctrl K</kbd>
     </button>
   );
 }

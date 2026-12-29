@@ -8,7 +8,7 @@ import topicsData from "@/content/topics.json";
 
 export type Localized = Record<Locale, string>;
 
-export type SkillGroup = "backend" | "frontend" | "mobile" | "infra" | "architecture";
+export type SkillGroup = "ai" | "backend" | "frontend" | "mobile" | "infra" | "architecture";
 export type Skill = { id: string; name: Localized; group: SkillGroup; aliases: string[] };
 export type Topic = { id: string; name: Localized; aliases: string[] };
 export type Job = {
@@ -41,7 +41,7 @@ export const jobs = jobsData as Job[];
 export const projects = projectsData as Project[];
 export const education = educationData as Education[];
 
-export const skillGroups: SkillGroup[] = ["backend", "frontend", "mobile", "infra", "architecture"];
+export const skillGroups: SkillGroup[] = ["ai", "backend", "frontend", "mobile", "infra", "architecture"];
 
 const skillById = new Map(skills.map((s) => [s.id, s]));
 const jobById = new Map(jobs.map((j) => [j.id, j]));

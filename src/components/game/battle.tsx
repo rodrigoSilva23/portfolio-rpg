@@ -2,10 +2,11 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { BOSS, bossSprites } from "@/game/bosses";
 import { drawHero, HERO } from "@/game/hero";
-import type { Ctx, Draw } from "@/game/pixels";
+import { bossEffects, FX, moveEffects, type Aim } from "@/game/effects";
+import { hash, looped, type Draw } from "@/game/pixels";
 import { ARENA } from "@/game/map";
 import type { Region } from "@/game/regions";
 import { projectForJob } from "@/lib/content";
@@ -14,8 +15,42 @@ import { jobUrl, projectUrl } from "@/lib/routes";
 import { focusHere } from "./focus";
 import { PixelCanvas } from "./pixel-canvas";
 
-const heroIdle: Draw = (ctx, frame) => drawHero(ctx, frame, "idle");
-const heroCast: Draw = (ctx, frame) => drawHero(ctx, frame, "cast");
+/** Os personagens andam na metade do ritmo dos golpes, então o impacto cai no mesmo instante. */
+const FPS = FX.fps / 2;
+const IMPACT = FX.impact / 2;
+const reeling = (frame: number) => frame >= IMPACT && frame < IMPACT + 8;
+const heroIdle: Draw = (p, frame) => drawHero(p, frame, "idle");
+const heroCast: Draw = (p, frame) => drawHero(p, frame, frame < 16 ? "cast" : "idle");
+const heroHurt: Draw = (p, frame) => drawHero(p, frame, reeling(frame) ? "hurt" : "idle");
+const heroWin: Draw = (p, frame) => drawHero(p, frame, "win");
+const SHADOW = { width: 150, height: 18 };
+const shadow: Draw = (p) => {
+  p.disc("#160b2840", 75, 9, 73, 8);
+  p.disc("#160b2866", 75, 9, 60, 5);
+};
+
+/** Desenhos de um boss: parado, golpeado e desfeito em pixels de luz. */
+function bossDraws(skill: string) {
+  const sprite = bossSprites[skill];
+  const idle = looped((p, frame) => sprite(p, frame));
+  const hit: Draw = (p, frame) => {
+    if (!reeling(frame)) return idle(p, frame);
+    sprite(p, frame, true);
+    if (frame < IMPACT + 2) p.flash(0.75);
+  };
+  const faint: Draw = (p, frame) => {
+    sprite(p, 0, true);
+    const gone = (frame - 3) / 16;
+    for (let y = 0; y < p.height; y++)
+      for (let x = 0; x < p.width; x++) {
+        if (!p.solid(x, y)) continue;
+        const left = hash(x >> 1, y >> 1) * 0.7 + (y / p.height) * 0.3 - gone;
+        if (left < 0) p.data[(y * p.width + x) * 4 + 3] = 0;
+        else if (left < 0.14) p.dot(left < 0.07 ? "#ffffff" : "#c07eff", x, y);
+      }
+  };
+  return { idle, hit, faint };
+}
 
 type Step = { kind: "intro" | "choose" | "won" } | { kind: "hit" | "counter"; index: number };
 
@@ -26,7 +61,7 @@ function Health({ name, value, max, className }: { name: string; value: number; 
       <p className="truncate leading-tight font-semibold">{name}</p>
       <div role="meter" aria-label={t("health", { name })} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} className="mt-1 h-3 bg-[#160b28] p-[2px]">
         <div
-          className={`h-full origin-left transition-transform delay-300 duration-500 [transition-timing-function:steps(8)] ${value / max > 0.4 ? "bg-[#6ee07a]" : "bg-[#ffb627]"}`}
+          className={`h-full origin-left transition-transform delay-(--impact) duration-500 motion-reduce:delay-0 [transition-timing-function:steps(8)] ${value / max > 0.4 ? "bg-[#6ee07a]" : "bg-[#ffb627]"}`}
           style={{ transform: `scaleX(${value / max})` }}
         />
       </div>
@@ -43,17 +78,23 @@ export function Battle({ region, width, height, onWin, onLeave }: Props) {
   const { job, boss } = region;
   const name = region.name[locale];
   const project = projectForJob(job.id);
-  const [bossIdle] = useState(() => (ctx: Ctx, frame: number) => bossSprites[boss.skill](ctx, frame));
-  const [bossHurt] = useState(() => (ctx: Ctx, frame: number) => bossSprites[boss.skill](ctx, frame, true));
+  const [draws] = useState(() => bossDraws(boss.skill));
   const [step, setStep] = useState<Step>({ kind: "intro" });
   const [used, setUsed] = useState<number[]>([]);
 
   const total = boss.moves.length;
   const counters = Math.max(0, step.kind === "counter" || step.kind === "choose" ? used.length : used.length - 1);
   const stage = height - 232;
-  const scale = Math.max(2, Math.floor(Math.min(width / 125, (stage * 0.84) / BOSS.height)));
+  // Um pixel da arte ocupa sempre um número inteiro de pixels da tela, para não deformar.
+  const density = Math.max(2, Math.round(window.devicePixelRatio));
+  const scale = Math.max(1, Math.floor(Math.min(width / 236, (stage * 0.86) / BOSS.height) * density) / density);
+  const arena = Math.max(1, Math.ceil(stage / ARENA.height), Math.ceil((width + 16) / ARENA.width));
 
-  const arena = Math.max(2, Math.ceil(stage / 150), Math.ceil(width / ARENA.width));
+  // A cena em pixels da arte: posições dos dois e a mira dos golpes.
+  const scene = { width: Math.ceil(width / scale), height: Math.ceil(stage / scale) };
+  const wide = width >= 768;
+  const hero = { left: Math.round(scene.width * (wide ? 0.18 : 0.02)), bottom: Math.round(scene.height * 0.08) };
+  const foe = { left: scene.width - BOSS.width - Math.round(scene.width * (wide ? 0.14 : 0)), bottom: Math.round(scene.height * 0.13) };
 
   const win = () => {
     setUsed(boss.moves.map((_, index) => index));
@@ -73,37 +114,62 @@ export function Battle({ region, width, height, onWin, onLeave }: Props) {
     counter: step.kind === "counter" ? boss.attacks[step.index % boss.attacks.length][locale] : "",
   }[step.kind];
 
+  const action = step.kind === "hit" || step.kind === "counter" ? step : null;
+  const fx = action && (action.kind === "hit" ? moveEffects[boss.moves[action.index].fx] : bossEffects[boss.skill]);
+  const [heroTop, foeTop] = [scene.height - hero.bottom - HERO.height, scene.height - foe.bottom - BOSS.height];
+  const [fromX, fromY, toX, toY] = action?.kind === "counter" ? [foe.left + 66, foeTop + 72, hero.left + 24, heroTop + 34] : [hero.left + 42, heroTop + 31, foe.left + 84, foeTop + 82];
+  const effect = useMemo<Draw | null>(() => {
+    const aim: Aim = { from: [fromX, fromY], to: [toX, toY] };
+    return fx && ((p, frame) => fx(p, frame, aim));
+  }, [fx, fromX, fromY, toX, toY]);
+  const place = ({ left, bottom }: typeof hero) => ({ left: left * scale, bottom: bottom * scale });
+
   // A chave muda a cada passo para as animações recomeçarem.
   const beat = `${step.kind}-${used.length}`;
 
   return (
-    <section aria-label={t("battle", { boss: name })} className="absolute inset-0 flex flex-col overflow-hidden bg-[#1b0f3a]">
+    <section aria-label={t("battle", { boss: name })} style={{ "--impact": `${(FX.impact / FX.fps) * 1000}ms` } as React.CSSProperties} className="absolute inset-0 flex flex-col overflow-hidden bg-[#1b0f3a]">
       <div className="relative min-h-0 flex-1 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element -- pixel art: o otimizador borraria os pixels. */}
-        <img
-          src={`/journey/arena-${job.id}.png`}
-          alt=""
-          {...ARENA}
-          className="absolute bottom-0 left-1/2 max-w-none -translate-x-1/2 [image-rendering:pixelated]"
-          style={{ width: ARENA.width * arena, height: ARENA.height * arena }}
-        />
         <Health name={t("hero")} value={10 - counters * 2} max={10} className="top-5 left-5" />
         <Health name={name} value={total - used.length} max={total} className="top-5 right-5" />
 
-        <div key={`hero-${beat}`} className={`absolute bottom-[8%] left-[8%] md:left-[18%] ${step.kind === "hit" ? "fx-lunge" : step.kind === "counter" ? "fx-hurt" : ""}`}>
-          <PixelCanvas {...HERO} scale={scale} fps={6} draw={step.kind === "hit" ? heroCast : heroIdle} />
-        </div>
-        <div
-          key={`boss-${beat}`}
-          className={`absolute right-[2%] bottom-[16%] md:right-[14%] ${step.kind === "hit" ? "fx-hurt" : step.kind === "counter" ? "fx-lunge-back" : step.kind === "won" ? "fx-faint" : ""}`}
-        >
-          <PixelCanvas {...BOSS} scale={scale} fps={8} draw={step.kind === "hit" ? bossHurt : bossIdle} />
+        <div className={`absolute inset-0 ${step.kind === "hit" ? "fx-shake" : step.kind === "counter" ? "fx-shake-back" : ""}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- pixel art: o otimizador borraria os pixels. */}
+          <img
+            src={`/journey/arena-${region.id}.png`}
+            alt=""
+            {...ARENA}
+            className="absolute bottom-0 left-1/2 max-w-none -translate-x-1/2 [image-rendering:pixelated]"
+            style={{ width: ARENA.width * arena, height: ARENA.height * arena }}
+          />
+          <div aria-hidden="true" className="absolute" style={place({ left: hero.left - 12, bottom: hero.bottom - 5 })}>
+            <PixelCanvas {...SHADOW} scale={scale / 2} draw={shadow} />
+          </div>
+          {step.kind !== "won" && (
+            <div aria-hidden="true" className="absolute" style={place({ left: foe.left + 9, bottom: foe.bottom - 7 })}>
+              <PixelCanvas {...SHADOW} scale={scale} draw={shadow} />
+            </div>
+          )}
+          <div
+            key={`boss-${beat}`}
+            className={`absolute ${step.kind === "hit" ? "fx-hurt [--recoil:5%]" : step.kind === "counter" ? "fx-lunge-back" : ""}`}
+            style={place(foe)}
+          >
+            <PixelCanvas {...BOSS} scale={scale} fps={FPS} still={step.kind === "won" ? 30 : step.kind === "hit" ? IMPACT + 3 : 0} frames={step.kind === "won" ? 24 : undefined} draw={step.kind === "hit" ? draws.hit : step.kind === "won" ? draws.faint : draws.idle} />
+          </div>
+          <div key={`hero-${beat}`} className={`absolute ${step.kind === "counter" ? "fx-hurt [--recoil:-14%]" : ""}`} style={place(hero)}>
+            <PixelCanvas {...HERO} scale={scale} fps={FPS} still={step.kind === "hit" ? 8 : step.kind === "counter" ? IMPACT + 3 : 0} draw={{ intro: heroIdle, choose: heroIdle, hit: heroCast, counter: heroHurt, won: heroWin }[step.kind]} />
+          </div>
+          {effect && (
+            <div key={`fx-${beat}`} aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 motion-reduce:hidden">
+              <PixelCanvas {...scene} scale={scale} fps={FX.fps} frames={FX.end} draw={effect} />
+            </div>
+          )}
         </div>
         {step.kind === "hit" && (
-          <div key={`fx-${beat}`} aria-hidden="true">
-            <span className="fx-shot absolute bottom-[34%] text-4xl font-bold text-[#ffe08a] [text-shadow:3px_3px_0_#160b28]">{"</>"}</span>
-            <span className="fx-damage absolute right-[22%] bottom-[60%] text-5xl font-bold text-white [text-shadow:4px_4px_0_#160b28]">-{Math.round(100 / total)}</span>
-          </div>
+          <span key={`damage-${beat}`} aria-hidden="true" className="fx-damage absolute z-10 -translate-x-1/2 text-6xl font-bold text-white [text-shadow:4px_4px_0_#160b28]" style={place({ left: foe.left + 84, bottom: foe.bottom + 100 })}>
+            -{Math.round(100 / total)}
+          </span>
         )}
         {step.kind !== "won" && (
           <button type="button" onClick={win} className="pixel-btn pixel-btn-ghost absolute bottom-6 left-1/2 z-10 -translate-x-1/2 md:right-6 md:left-auto md:translate-x-0">
@@ -119,7 +185,7 @@ export function Battle({ region, width, height, onWin, onLeave }: Props) {
               <div>
                 <h2 className="text-[2rem] font-bold text-[#ffe08a]">{t("defeated", { boss: name })}</h2>
                 <p>{t("joined", { boss: name })}</p>
-                <p className="mt-2 max-w-[70ch] text-pretty text-[#d9b3ff]">{chapterFor(job.id)?.text[locale]}</p>
+                <p className="mt-2 max-w-[70ch] text-pretty text-[#d9b3ff]">{(boss.story ?? chapterFor(job.id)?.text)?.[locale]}</p>
               </div>
               <div className="flex flex-wrap gap-4">
                 <button type="button" ref={focusHere} onClick={onLeave} className="pixel-btn">{t("back")}</button>

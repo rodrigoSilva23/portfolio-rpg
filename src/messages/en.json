@@ -1,6 +1,6 @@
 {
   "Meta": {
-    "title": "Rodrigo dos Santos Silva, full stack developer",
+    "title": "Rodrigo dos Santos Silva, AI Engineer and Software Engineer",
     "description": "Portfolio of Rodrigo dos Santos Silva as an RPG: every job is a region and every technology is a boss."
   },
   "Nav": {
@@ -18,7 +18,7 @@
   },
   "Journey": {
     "tagline": "RPG portfolio",
-    "subtitle": "A full stack developer on an adventure from 2021 to today",
+    "subtitle": "An AI and Software Engineer on an adventure from 2021 to today",
     "start": "Start journey",
     "resume": "Continue journey",
     "cv": "See résumé",
@@ -47,7 +47,7 @@
     "team": "Team: {count} of {total}",
     "castle": "Next quest",
     "end": "The end of this journey",
-    "endText": "Seven regions, seven bosses and a full team. The next quest could be at your company.",
+    "endText": "Eight regions, eight bosses and a full team. The next quest could be at your company.",
     "contact": "Get in touch",
     "summary": "Career summary",
     "carried": "Travel ally: {skill}"
@@ -62,7 +62,7 @@
     "suggestions": [
       "Projects with databases and backend",
       "What is your experience with business rules?",
-      "Where did you use Python?",
+      "Do you have experience with AI?",
       "How do I get in touch?"
     ],
     "found": "{count, plural, one {# job involves} other {# jobs involve}} {terms}.",
@@ -88,6 +88,7 @@
   "Stack": {
     "title": "Stack and skills",
     "intro": "Each technology points to the jobs where I used it.",
+    "ai": "Artificial intelligence",
     "backend": "Backend",
     "frontend": "Front end",
     "mobile": "Mobile",

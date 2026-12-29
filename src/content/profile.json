@@ -1,8 +1,8 @@
 {
   "name": "Rodrigo dos Santos Silva",
   "role": {
-    "pt": "Desenvolvedor full stack",
-    "en": "Full stack developer"
+    "pt": "AI Engineer | Software Engineer",
+    "en": "AI Engineer | Software Engineer"
   },
   "city": "Salvador, Bahia",
   "siteUrl": "https://www.rodrigosilvadev23.com.br",
@@ -20,7 +20,7 @@
     }
   ],
   "summary": {
-    "pt": "Desenvolvo aplicações web e mobile e integro sistemas por APIs REST, microsserviços e arquitetura distribuída, no setor público e no privado.",
-    "en": "I build web and mobile applications and connect systems through REST APIs, microservices and distributed architecture, in the public and private sectors."
+    "pt": "Crio soluções com IA generativa, da análise de documentos com OCR e Gemini à criação de chatbot com RAG, e desenvolvo aplicações web e mobile integradas por APIs REST e microsserviços, no setor público e no privado.",
+    "en": "I build generative AI solutions, from document analysis with OCR and Gemini to building a RAG chatbot, along with web and mobile applications connected through REST APIs and microservices, in the public and private sectors."
   }
 }
