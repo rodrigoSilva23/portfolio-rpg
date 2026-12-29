@@ -12,6 +12,8 @@ export type Place = {
 export const WORLD = { width: 384, height: 208 };
 /** Pixels de arte por unidade do mapa. */
 export const DENSITY = 2;
+/** Quadros do vento e da água: o primeiro é map.png e os outros ficam em wind.png. */
+export const WIND = 4;
 export const ARENA = { width: 960, height: 400 };
 export const START: Point = [32, 166];
 
@@ -27,6 +29,13 @@ export const places: Place[] = [
 ];
 /** Última parada, depois de todos os bosses. */
 export const CASTLE: Pick<Place, "at" | "road"> = { at: [336, 66], road: [[346, 96], [336, 84]] };
+
+/** Pé de cada construção; os prédios ficam atrás (acima) do ponto onde o protagonista para. */
+export const siteOf = (index: number): Point => {
+  const { at, site = [0, -13] } = places[index];
+  return [at[0] + site[0], at[1] + site[1]];
+};
+export const CASTLE_SITE: Point = [CASTLE.at[0], CASTLE.at[1] - 8];
 
 const stops = [...places, CASTLE];
 export const LAST_STOP = stops.length - 1;

@@ -53,7 +53,18 @@
         "pt": "React invocou uma lista sem key! Que confusão.",
         "en": "React summoned a list without keys! What a mess."
       }
-    ]
+    ],
+    "reward": {
+      "item": "amulet",
+      "name": {
+        "pt": "Átomo do React",
+        "en": "React Atom"
+      },
+      "text": {
+        "pt": "Guarda o estado: muda uma peça sem recarregar a página.",
+        "en": "Holds the state: updates one piece without reloading the page."
+      }
+    }
   },
   "flash-entregas": {
     "skill": "laravel",
@@ -109,7 +120,18 @@
         "pt": "Laravel invocou o temível problema N+1!",
         "en": "Laravel summoned the dreaded N+1 problem!"
       }
-    ]
+    ],
+    "reward": {
+      "item": "dragon",
+      "name": {
+        "pt": "Faísca, dragão do Laravel",
+        "en": "Spark, the Laravel dragon"
+      },
+      "text": {
+        "pt": "Trabalha como um job em segundo plano: ataca junto e bloqueia parte do dano.",
+        "en": "Works like a background job: attacks with you and blocks part of the damage."
+      }
+    }
   },
   "tech-system": {
     "skill": "php",
@@ -165,7 +187,18 @@
         "pt": "PHP disse que \"0\" é falso! Que confusão.",
         "en": "PHP said \"0\" is false! How confusing."
       }
-    ]
+    ],
+    "reward": {
+      "item": "cape",
+      "name": {
+        "pt": "Manto <?php",
+        "en": "<?php Cloak"
+      },
+      "text": {
+        "pt": "Todo arquivo PHP começa vestindo esta tag.",
+        "en": "Every PHP file starts by putting on this tag."
+      }
+    }
   },
   "justica-federal": {
     "skill": "spring-boot",
@@ -221,7 +254,18 @@
         "pt": "Spring Boot escondeu um bean no contexto!",
         "en": "Spring Boot hid a bean in the context!"
       }
-    ]
+    ],
+    "reward": {
+      "item": "shield",
+      "name": {
+        "pt": "Escudo Spring Boot",
+        "en": "Spring Boot Shield"
+      },
+      "text": {
+        "pt": "Autoconfiguração: ele já chega pronto para defender.",
+        "en": "Auto-configuration: it arrives ready to defend."
+      }
+    }
   },
   "ufba": {
     "skill": "rest",
@@ -277,7 +321,18 @@
         "pt": "O polvo disparou um 418: Sou um bule!",
         "en": "The kraken fired a 418: I'm a teapot!"
       }
-    ]
+    ],
+    "reward": {
+      "item": "gloves",
+      "name": {
+        "pt": "Luvas GET e POST",
+        "en": "GET and POST Gloves"
+      },
+      "text": {
+        "pt": "Na API REST, uma busca os dados e a outra envia.",
+        "en": "In a REST API, one fetches the data and the other sends it."
+      }
+    }
   },
   "aquarela": {
     "skill": "nodejs",
@@ -333,7 +388,18 @@
         "pt": "Node.js soltou uma Promise sem catch!",
         "en": "Node.js let loose a Promise with no catch!"
       }
-    ]
+    ],
+    "reward": {
+      "item": "boots",
+      "name": {
+        "pt": "Botas do Event Loop",
+        "en": "Event Loop Boots"
+      },
+      "text": {
+        "pt": "Correm como o Node.js: sem bloquear o caminho.",
+        "en": "They run like Node.js: never blocking the way."
+      }
+    }
   },
   "smartwork": {
     "skill": "python",
@@ -389,7 +455,18 @@
         "pt": "Python perguntou: em qual ambiente virtual você está?",
         "en": "Python asked: which virtual environment are you in?"
       }
-    ]
+    ],
+    "reward": {
+      "item": "crown",
+      "name": {
+        "pt": "Coroa do Celery Beat",
+        "en": "Celery Beat Crown"
+      },
+      "text": {
+        "pt": "Dispara as tarefas em Python na hora marcada.",
+        "en": "Fires Python tasks right on schedule."
+      }
+    }
   },
   "oraculo": {
     "skill": "generative-ai",
@@ -463,6 +540,17 @@
     "story": {
       "pt": "Não disputo com a IA, trabalho com ela: OCR e Gemini leem os documentos, e o RAG dá contexto ao chatbot.",
       "en": "I don't compete with AI, I work with it: OCR and Gemini read the documents, and RAG gives the chatbot context."
+    },
+    "reward": {
+      "item": "oracle-eye",
+      "name": {
+        "pt": "Olho do RAG",
+        "en": "RAG Eye"
+      },
+      "text": {
+        "pt": "A IA consulta os documentos antes de responder.",
+        "en": "The AI looks through the documents before it answers."
+      }
     }
   }
 }

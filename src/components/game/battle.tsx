@@ -5,13 +5,16 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BOSS, bossSprites } from "@/game/bosses";
 import { drawHero, HERO } from "@/game/hero";
-import { bossEffects, FX, moveEffects, type Aim } from "@/game/effects";
+import { bossEffects, FX, moveEffects, PET, petFire, petGuard, type Aim } from "@/game/effects";
+import type { ItemId } from "@/game/items";
+import { DRAGON, drawDragon, drawHatching } from "@/game/dragon";
 import { hash, looped, type Draw } from "@/game/pixels";
 import { ARENA } from "@/game/map";
 import type { Region } from "@/game/regions";
 import { projectForJob } from "@/lib/content";
 import { chapterFor } from "@/lib/story";
 import { jobUrl, projectUrl } from "@/lib/routes";
+import { Item } from "../sprite";
 import { focusHere } from "./focus";
 import { PixelCanvas } from "./pixel-canvas";
 
@@ -19,10 +22,19 @@ import { PixelCanvas } from "./pixel-canvas";
 const FPS = FX.fps / 2;
 const IMPACT = FX.impact / 2;
 const reeling = (frame: number) => frame >= IMPACT && frame < IMPACT + 8;
-const heroIdle: Draw = (p, frame) => drawHero(p, frame, "idle");
-const heroCast: Draw = (p, frame) => drawHero(p, frame, frame < 16 ? "cast" : "idle");
-const heroHurt: Draw = (p, frame) => drawHero(p, frame, reeling(frame) ? "hurt" : "idle");
-const heroWin: Draw = (p, frame) => drawHero(p, frame, "win");
+/** Desenhos do protagonista em cada momento da luta, com os itens que ele carrega. */
+function heroDraws(gear: readonly ItemId[]): Record<Step["kind"], Draw> {
+  const idle: Draw = (p, frame) => drawHero(p, frame, "idle", gear);
+  return {
+    intro: idle,
+    choose: idle,
+    hit: (p, frame) => drawHero(p, frame, frame < 16 ? "cast" : "idle", gear),
+    counter: (p, frame) => drawHero(p, frame, reeling(frame) ? "hurt" : "idle", gear),
+    won: (p, frame) => drawHero(p, frame, "win", gear),
+  };
+}
+const petIdle: Draw = (p, frame) => drawDragon(p, frame, "fly");
+const petAttack: Draw = (p, frame) => drawDragon(p, frame, frame * 2 >= PET.launch - 3 && frame * 2 < PET.launch + 8 ? "fire" : "fly");
 const SHADOW = { width: 150, height: 18 };
 const shadow: Draw = (p) => {
   p.disc("#160b2840", 75, 9, 73, 8);
@@ -69,16 +81,20 @@ function Health({ name, value, max, className }: { name: string; value: number; 
   );
 }
 
-type Props = { region: Region; width: number; height: number; onWin: () => void; onLeave: () => void };
+type Props = { region: Region; /** Itens já ganhos. */ gear: ItemId[]; width: number; height: number; onWin: () => void; onLeave: () => void };
 
 /** Batalha por turnos: cada mensagem espera o visitante, e não há como perder. */
-export function Battle({ region, width, height, onWin, onLeave }: Props) {
+export function Battle({ region, gear, width, height, onWin, onLeave }: Props) {
   const t = useTranslations("Journey");
   const locale = useLocale();
   const { job, boss } = region;
   const name = region.name[locale];
   const project = projectForJob(job.id);
   const [draws] = useState(() => bossDraws(boss.skill));
+  const heroes = useMemo(() => heroDraws(gear), [gear]);
+  // O filhote que nasce nesta vitória só aparece no fim dela.
+  const [hasPet] = useState(() => gear.includes("dragon"));
+  const hatching = region.item === "dragon" && !hasPet;
   const [step, setStep] = useState<Step>({ kind: "intro" });
   const [used, setUsed] = useState<number[]>([]);
 
@@ -118,10 +134,20 @@ export function Battle({ region, width, height, onWin, onLeave }: Props) {
   const fx = action && (action.kind === "hit" ? moveEffects[boss.moves[action.index].fx] : bossEffects[boss.skill]);
   const [heroTop, foeTop] = [scene.height - hero.bottom - HERO.height, scene.height - foe.bottom - BOSS.height];
   const [fromX, fromY, toX, toY] = action?.kind === "counter" ? [foe.left + 66, foeTop + 72, hero.left + 24, heroTop + 34] : [hero.left + 42, heroTop + 31, foe.left + 84, foeTop + 82];
+  // O dragão voa atrás do protagonista ou, em tela estreita, acima dele.
+  const pet = wide ? { left: hero.left - 40, bottom: hero.bottom + 30 } : { left: hero.left, bottom: hero.bottom + 64 };
+  const [petX, petY] = [pet.left + 36, scene.height - pet.bottom - 20];
+  const attacking = action?.kind === "hit";
   const effect = useMemo<Draw | null>(() => {
     const aim: Aim = { from: [fromX, fromY], to: [toX, toY] };
-    return fx && ((p, frame) => fx(p, frame, aim));
-  }, [fx, fromX, fromY, toX, toY]);
+    return (
+      fx &&
+      ((p, frame) => {
+        fx(p, frame, aim);
+        if (hasPet) (attacking ? petFire : petGuard)(p, frame, attacking ? { from: [petX, petY], to: aim.to } : aim);
+      })
+    );
+  }, [fx, fromX, fromY, toX, toY, hasPet, attacking, petX, petY]);
   const place = ({ left, bottom }: typeof hero) => ({ left: left * scale, bottom: bottom * scale });
 
   // A chave muda a cada passo para as animações recomeçarem.
@@ -130,7 +156,7 @@ export function Battle({ region, width, height, onWin, onLeave }: Props) {
   return (
     <section aria-label={t("battle", { boss: name })} style={{ "--impact": `${(FX.impact / FX.fps) * 1000}ms` } as React.CSSProperties} className="absolute inset-0 flex flex-col overflow-hidden bg-[#1b0f3a]">
       <div className="relative min-h-0 flex-1 overflow-hidden">
-        <Health name={t("hero")} value={10 - counters * 2} max={10} className="top-5 left-5" />
+        <Health name={t("hero")} value={10 - counters * (hasPet ? 1 : 2)} max={10} className="top-5 left-5" />
         <Health name={name} value={total - used.length} max={total} className="top-5 right-5" />
 
         <div className={`absolute inset-0 ${step.kind === "hit" ? "fx-shake" : step.kind === "counter" ? "fx-shake-back" : ""}`}>
@@ -158,11 +184,21 @@ export function Battle({ region, width, height, onWin, onLeave }: Props) {
             <PixelCanvas {...BOSS} scale={scale} fps={FPS} still={step.kind === "won" ? 30 : step.kind === "hit" ? IMPACT + 3 : 0} frames={step.kind === "won" ? 24 : undefined} draw={step.kind === "hit" ? draws.hit : step.kind === "won" ? draws.faint : draws.idle} />
           </div>
           <div key={`hero-${beat}`} className={`absolute ${step.kind === "counter" ? "fx-hurt [--recoil:-14%]" : ""}`} style={place(hero)}>
-            <PixelCanvas {...HERO} scale={scale} fps={FPS} still={step.kind === "hit" ? 8 : step.kind === "counter" ? IMPACT + 3 : 0} draw={{ intro: heroIdle, choose: heroIdle, hit: heroCast, counter: heroHurt, won: heroWin }[step.kind]} />
+            <PixelCanvas {...HERO} scale={scale} fps={FPS} still={step.kind === "hit" ? 8 : step.kind === "counter" ? IMPACT + 3 : 0} draw={heroes[step.kind]} />
           </div>
+          {(hasPet || (hatching && step.kind === "won")) && (
+            <div key={`pet-${hatching ? "egg" : beat}`} className="absolute" style={place(hatching ? { left: hero.left + 54, bottom: hero.bottom } : pet)}>
+              <PixelCanvas {...DRAGON} scale={scale} fps={FPS} still={hatching ? 60 : 0} draw={hatching ? drawHatching : attacking ? petAttack : petIdle} />
+            </div>
+          )}
+          {step.kind === "won" && !hatching && (
+            <div className="fx-reward absolute" style={place({ left: hero.left + 8, bottom: hero.bottom + 68 })}>
+              <span className="block" style={{ "--s": scale } as React.CSSProperties}><Item id={region.item} /></span>
+            </div>
+          )}
           {effect && (
             <div key={`fx-${beat}`} aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 motion-reduce:hidden">
-              <PixelCanvas {...scene} scale={scale} fps={FX.fps} frames={FX.end} draw={effect} />
+              <PixelCanvas {...scene} scale={scale} fps={FX.fps} frames={hasPet ? PET.end : FX.end} draw={effect} />
             </div>
           )}
         </div>
@@ -182,9 +218,16 @@ export function Battle({ region, width, height, onWin, onLeave }: Props) {
         <div className="pixel-box m-1 flex min-h-48 flex-col justify-between gap-4 px-5 py-4">
           {step.kind === "won" ? (
             <>
+              {/* No celular o painel encolhe, para o item e o ovo do dragão aparecerem na cena. */}
               <div>
-                <h2 className="text-[2rem] font-bold text-[#ffe08a]">{t("defeated", { boss: name })}</h2>
-                <p>{t("joined", { boss: name })}</p>
+                <h2 className="text-[2rem] leading-tight font-bold max-sm:text-[1.6rem] text-[#ffe08a]">{t("defeated", { boss: name })}</h2>
+                <div className="mt-1 flex items-center gap-3">
+                  <Item id={region.item} className="[--s:1.5]" />
+                  <p>
+                    <span className="block text-[#8fe04a]">{t("reward", { item: boss.reward.name[locale] })}</span>
+                    <span className="max-sm:hidden">{boss.reward.text[locale]}</span>
+                  </p>
+                </div>
                 <p className="mt-2 max-w-[70ch] text-pretty text-[#d9b3ff]">{(boss.story ?? chapterFor(job.id)?.text)?.[locale]}</p>
               </div>
               <div className="flex flex-wrap gap-4">
@@ -192,12 +235,15 @@ export function Battle({ region, width, height, onWin, onLeave }: Props) {
                 {project && (
                   <Link href={projectUrl(project.slug, locale)} className="pixel-btn pixel-btn-ghost">{project.title[locale]}</Link>
                 )}
-                <Link href={jobUrl(job.id, locale)} className="pixel-btn pixel-btn-ghost">{t("experience")}</Link>
+                <Link href={jobUrl(job.id, locale)} className={`pixel-btn pixel-btn-ghost ${project ? "max-sm:hidden" : ""}`}>{t("experience")}</Link>
               </div>
             </>
           ) : (
             <>
-              <p aria-live="polite">{text}</p>
+              <p aria-live="polite">
+                {text}
+                {hasPet && action && <span className="block text-[#ffb627]">{t(attacking ? "petHit" : "petGuard", { pet: t("petName") })}</span>}
+              </p>
               {step.kind === "choose" ? (
                 <div className="grid gap-3 sm:grid-cols-3">
                   {boss.moves.map((move, index) => (

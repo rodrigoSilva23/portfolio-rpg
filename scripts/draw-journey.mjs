@@ -1,5 +1,5 @@
 /**
- * Gera as imagens fixas da jornada: mapa, brilho da água, cenários, personagens animados, itens, estrada e prévia de links.
+ * Gera as imagens fixas da jornada: mapa, vento e água, cenários, personagens animados, itens, estrada e prévia de links.
  * Rode depois de mudar o mapa ou as cores: npm run art (Node 24 ou mais recente).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -9,7 +9,8 @@ import { bossSprites } from "../src/game/bosses.ts";
 import { drawItem, ITEM, itemIds } from "../src/game/items.ts";
 import { BOSS_FRAMES, HERO_FRAMES } from "../src/game/sheets.ts";
 import { drawHero, HERO } from "../src/game/hero.ts";
-import { ARENA, CASTLE, DENSITY, LAST_STOP, places, routeTo, WORLD } from "../src/game/map.ts";
+import { ARENA, CASTLE_SITE, DENSITY, LAST_STOP, places, routeTo, siteOf, WIND, WORLD } from "../src/game/map.ts";
+import { actors } from "../src/game/scenery.ts";
 import { hash, INK, LOOP, Pixels, random } from "../src/game/pixels.ts";
 
 /** Copia ampliando sem borrar. */
@@ -188,7 +189,6 @@ const landmarks = [
       q.rect("#c47a80", x + 6, y - 42, 2, 12);
       q.rect("#5e2f42", x + 5, y - 44, 8, 2);
     });
-    [[0, 0], [3, -7], [8, -13]].forEach(([dx, dy], i) => p.disc(i % 2 ? "#ffffff88" : "#ffffffb0", x + 9 + dx, y - 50 + dy, 3 + i));
     for (let i = 0; i < 6; i++) {
       p.rect(INK, x - 40 + i * 5, y - 2, 4, 8);
       p.rect("#c99a6c", x - 39 + i * 5, y - 1, 2, 6);
@@ -202,22 +202,6 @@ const landmarks = [
     p.part(INK, (q) => {
       for (let i = 0; i < 56; i++) for (let j = 0; j < 6; j++) if (j < 5 || i % 8 < 5) q.dot((i >> 2) % 2 ? "#ffffff" : j > 3 ? "#c2452f" : "#f0623a", x - 29 + i, y - 23 + j);
     });
-    p.part(INK, (q) => {
-      q.poly("#ffe08a", [[x - 2, y - 58], [x + 8, y - 58], [x + 3, y - 50], [x + 10, y - 50], [x - 3, y - 36], [x + 1, y - 46], [x - 6, y - 46]]);
-    });
-    p.part(INK, (q) => {
-      const [mx, my] = [x + 50, y + 3];
-      q.rect("#d43c2a", mx - 16, my - 17, 12, 11);
-      q.rect("#ff8a6a", mx - 16, my - 17, 12, 2);
-      q.rect("#ffffff", mx - 12, my - 13, 4, 4);
-      q.poly("#ffb627", [[mx - 10, my - 6], [mx + 6, my - 6], [mx + 10, my - 13], [mx + 13, my - 12], [mx + 11, my - 2], [mx - 10, my - 2]]);
-      q.rect("#3a2a4a", mx - 4, my - 9, 8, 3);
-      q.line("#c9c2dd", mx + 9, my - 13, mx + 7, my - 18, 2);
-      [mx - 8, mx + 11].forEach((wx) => {
-        q.disc("#241a32", wx, my, 4.4);
-        q.disc("#a9a2c4", wx, my, 1.8);
-      });
-    });
   },
   // Fábrica
   (p, x, y) => {
@@ -227,14 +211,8 @@ const landmarks = [
         q.rect("#e6d0c8", x + dx - 1, y - h - 2, 12, 3);
         q.rect("#e0342a", x + dx, y - h + 7, 10, 3);
       });
-      [[0, 4], [5, 5.5], [12, 7], [21, 8.5]].forEach(([d, r], n) => p.disc(["#d9d2ee", "#c9c2dd", "#b5aecbcc", "#a9a2c480"][n], x + dx + 5 + d, y - h - 7 - d * 0.6 - i * 2, r));
     });
     house(p, x - 28, y, 50, 24, "#a9a2c4", "#4a4470", "#8a82bc");
-    p.part(INK, (q) => {
-      for (let i = 0; i < 12; i++) q.poly(["#8f98b4", "#c2c8dc", "#eef0fa"], [[x - 12 + Math.cos((i / 12) * 6.283) * 6 - 1, y - 36 + Math.sin((i / 12) * 6.283) * 6 - 1], [x - 12 + Math.cos((i / 12) * 6.283) * 10 + 1, y - 36 + Math.sin((i / 12) * 6.283) * 10 - 1], [x - 12 + Math.cos((i / 12) * 6.283) * 10 - 1, y - 36 + Math.sin((i / 12) * 6.283) * 10 + 2]]);
-      q.ball(["#6a7090", "#8f98b4", "#c2c8dc", "#eef0fa"], x - 12, y - 36, 8);
-      q.disc("#2c2844", x - 12, y - 36, 3);
-    });
     lamp(p, x - 38, y + 4);
   },
   // Tribunal
@@ -281,8 +259,6 @@ const landmarks = [
       q.disc("#2b5fb0", x, y - 48, 8);
       q.disc("#fffbe8", x, y - 48, 6.6);
       for (let i = 0; i < 12; i++) q.dot("#5a6a8c", x + Math.sin((i / 12) * 6.283) * 5.4, y - 48 - Math.cos((i / 12) * 6.283) * 5.4);
-      q.line(INK, x, y - 48, x, y - 52, 1);
-      q.line("#d43c2a", x, y - 48, x + 3, y - 46, 1);
     });
     p.part(INK, (q) => {
       for (let j = 0; j < 20; j++) {
@@ -290,14 +266,11 @@ const landmarks = [
         for (let i = -w; i <= w; i++) q.tone(["#122c5e", "#1d4488", "#2b5fb0", "#5a90e4", "#a4ccff"], 0.75 - (i + 13) * 0.02 - (j % 4 === 0 ? 0.25 : 0), x + i, y - 63 - j);
       }
       q.rect("#ffd76a", x, y - 88, 1, 6);
-      q.poly("#ff6b6b", [[x + 1, y - 88], [x + 9, y - 86], [x + 1, y - 83]]);
     });
     lamp(p, x - 42, y + 6);
   },
   // Farol
   (p, x, y) => {
-    p.poly("#ffe98a22", [[x, y - 58], [x - 92, y - 84], [x - 92, y - 44]]);
-    p.poly("#ffe98a22", [[x, y - 58], [x + 80, y - 82], [x + 80, y - 46]]);
     rock(p, x - 15, y + 3, null, 1.1);
     rock(p, x + 15, y + 4, null, 1);
     p.part(INK, (q) => {
@@ -317,7 +290,6 @@ const landmarks = [
       [-6, 0, 6].forEach((d) => q.rect("#5a4a7c", x + d, y - 65, 1, 12));
       for (let j = 0; j < 9; j++) q.rect(j % 3 ? "#d43c2a" : "#ff7a5a", x - 9 + j, y - 66 - j, 19 - j * 2);
     });
-    p.disc("#ffe98a40", x, y - 59, 14);
   },
   // Cidade de neon
   (p, x, y) => {
@@ -348,7 +320,6 @@ const landmarks = [
   },
   // Santuário do Oráculo: um olho de cristal sobre o altar
   (p, x, y) => {
-    p.disc("#5fe0ff22", x, y - 40, 26);
     crystals(p, x - 15, y + 5, null, 0.55);
     crystals(p, x + 15, y + 4, null, 0.6);
     p.part(INK, (q) => {
@@ -358,19 +329,8 @@ const landmarks = [
       q.rect("#ffd44a", x - 9, y - 18, 19);
       q.rect("#5fe0ff", x - 1, y - 12, 3, 6);
     });
-    const glass = ["#1a2a78", "#2c4cb8", "#4a80ea", "#7cb8ff", "#d8f4ff"];
-    p.part(INK, (q) => {
-      q.poly(glass, [[x, y - 60], [x + 13, y - 48], [x + 11, y - 32], [x, y - 23], [x - 11, y - 32], [x - 13, y - 48]]);
-      q.line("#ffffff", x - 1, y - 58, x - 11, y - 48);
-      q.ball(["#c4cdf0", "#ffffff"], x, y - 41, 8, 6);
-      q.disc("#8200da", x - 1, y - 41, 3.6);
-      q.disc(INK, x - 1, y - 41, 1.6);
-    });
-    p.ring("#ffd44a", x, y - 41, 18, 5);
   },
 ];
-/** O castelo fica logo acima da última parada. */
-const KEEP = [CASTLE.at[0], CASTLE.at[1] - 8];
 function castle(p, x, y) {
   const stone = ["#4a3480", "#7658b4", "#a184d8", "#c6aef0", "#e6d8ff", "#ffffff"];
   const brick = (q, bx, by, w, h) => {
@@ -392,7 +352,6 @@ function castle(p, x, y) {
         for (let i = -Math.round(half); i <= half; i++) q.tone(["#3a0a6e", "#5e10a8", "#8200da", "#a63cf4", "#d49aff"], 0.72 - (i / (w / 2 + 4)) * 0.3 - (j % 4 === 0 ? 0.22 : 0), mid + i, y - h - 4 - j);
       }
       q.rect("#e6d8ff", mid, y - h - rows - 11, 1, 9);
-      q.poly("#ffd44a", [[mid + 1, y - h - rows - 11], [mid + 11, y - h - rows - 8], [mid + 1, y - h - rows - 5]]);
     });
   };
   shade(p, x, y + 2, 60, 7);
@@ -424,7 +383,20 @@ const segmentDistance = (px, py, [ax, ay], [bx, by]) => {
   const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1)));
   return Math.hypot(px - ax - dx * t, py - ay - dy * t);
 };
-/** Pinta o mundo inteiro uma vez. `phase` alterna o brilho da água. */
+/** O vento passa em ondas, da esquerda para a direita: -1, 0 ou 1 pixel. */
+const gust = (i, j, phase) => Math.round(Math.sin((phase / WIND - i / 210 + j / 600) * Math.PI * 2));
+/** Desenha à parte e copia, empurrando pelo vento o que está acima de `root`. */
+function swaying(p, draw, x, y, root, shift) {
+  const layer = new Pixels(p.width, p.height);
+  draw(layer);
+  for (let j = Math.max(0, y - 62); j < Math.min(p.height, y + 10); j++)
+    for (let i = Math.max(1, x - 34); i < Math.min(p.width - 1, x + 34); i++) {
+      const at = (j * p.width + i - (j < root ? shift : 0)) * 4;
+      const alpha = layer.data[at + 3];
+      if (alpha) p.dot(`#${[0, 1, 2, 3].map((n) => layer.data[at + n].toString(16).padStart(2, "0")).join("")}`, i, j);
+    }
+}
+/** Pinta o mundo inteiro uma vez. `phase` é o quadro do vento e da água. */
 function drawWorld(p, phase) {
   const { width, height } = WORLD;
   const next = random(23);
@@ -459,8 +431,9 @@ function drawWorld(p, phase) {
       const [x, y] = [i / DENSITY, j / DENSITY];
       const coast = shore(x, y);
       if (coast < 0) {
-        const foam = coast > -1.2 || (coast > -3.6 - phase * 0.8 && coast < -2.8 - phase * 0.8 && hash(i >> 2, j >> 1) > 0.3);
-        const crest = (i + j * 5 + phase * 9 + Math.floor(smooth(x * 2, y * 2) * 20)) % 46 < 9 && (j + Math.floor(i / 23)) % 11 === 0;
+        const tide = [0, 0.5, 0.9, 0.5][phase];
+        const foam = coast > -1.2 || (coast > -3.6 - tide && coast < -2.8 - tide && hash(i >> 2, j >> 1) > 0.3);
+        const crest = (i + j * 5 + Math.round((phase * 46) / WIND) + Math.floor(smooth(x * 2, y * 2) * 20)) % 46 < 9 && (j + Math.floor(i / 23)) % 11 === 0;
         if (foam) p.dot("#b8d0ff", i, j);
         else if (crest) p.dot(water[4], i, j);
         else p.tone(water.slice(0, 4), 0.95 + coast * 0.075 + (smooth(x * 2, y * 2) - 0.5) * 0.3, i, j, 1);
@@ -497,20 +470,20 @@ function drawWorld(p, phase) {
       [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([dx, dy]) => p.dot(petal, i + dx, j + dy));
       p.dot("#ffb627", i, j);
     } else {
-      p.line(tones[4], i, j, i - 1, j - 3);
-      p.line(tones[5], i + 1, j, i + 1, j - 4);
-      p.line(tones[4], i + 2, j, i + 4, j - 3);
+      const bend = gust(i, j, phase);
+      p.line(tones[4], i, j, i - 1 + bend, j - 3);
+      p.line(tones[5], i + 1, j, i + 1 + bend, j - 4);
+      p.line(tones[4], i + 2, j, i + 4 + bend, j - 3);
       p.rect(tones[1], i, j + 1, 4);
     }
   }
-  // Prédios ficam atrás (acima) do ponto onde o protagonista para.
-  const sites = places.map(({ at, site = [0, -13] }) => [at[0] + site[0], at[1] + site[1]]);
+  const sites = places.map((_, i) => siteOf(i));
   const free = (x, y) =>
     shore(x, y) > 6 &&
     roadAt(x, y) > 11 &&
     roadAt(x, y - 12) > 7 &&
     sites.every(([sx, sy]) => Math.abs(x - sx) > 38 || y < sy - 44 || y > sy + 34) &&
-    Math.hypot(x - KEEP[0], y - KEEP[1] + 16) > 46;
+    Math.hypot(x - CASTLE_SITE[0], y - CASTLE_SITE[1] + 16) > 46;
   const spots = [];
   for (let i = 0; i < 2600 && spots.length < 130; i++) {
     const spot = [Math.floor(next() * width), Math.floor(next() * height)];
@@ -521,10 +494,13 @@ function drawWorld(p, phase) {
     const pick = next();
     const size = 0.85 + next() * 0.35;
     const draw = land === 7 && pick > 0.35 ? crystals : pick > 0.86 || (land === 2 && pick > 0.4) ? rock : [2, 4, 6, 7].includes(land) ? pine : tree;
-    return { y, paint: () => draw(p, x * DENSITY, y * DENSITY, lands[land], size) };
+    const [i, j] = [x * DENSITY, y * DENSITY];
+    const plant = (to) => draw(to, i, j, lands[land], size);
+    const root = j - (draw === pine ? 17 : 12) * size;
+    return { y, paint: () => (draw === tree || draw === pine ? swaying(p, plant, i, j, root, gust(i, j, phase)) : plant(p)) };
   });
   sites.forEach(([x, y], i) => items.push({ y, paint: () => landmarks[i](p, x * DENSITY, y * DENSITY) }));
-  items.push({ y: KEEP[1], paint: () => castle(p, KEEP[0] * DENSITY, KEEP[1] * DENSITY) });
+  items.push({ y: CASTLE_SITE[1], paint: () => castle(p, CASTLE_SITE[0] * DENSITY, CASTLE_SITE[1] * DENSITY) });
   items.sort((a, b) => a.y - b.y).forEach((item) => item.paint());
 }
 
@@ -663,15 +639,18 @@ const out = new URL("../public/journey/", import.meta.url);
 mkdirSync(out, { recursive: true });
 const save = (name, image, folder = out) => writeFileSync(new URL(name, folder), png(image));
 
-const [map, shimmer] = [0, 1].map((phase) => {
+const [map, ...gusts] = Array.from({ length: WIND }, (_, phase) => {
   const image = new Pixels(WORLD.width * DENSITY, WORLD.height * DENSITY);
   drawWorld(image, phase);
   return image;
 });
 save("map.png", map);
-// Só o que muda entre os dois quadros: o brilho da água.
-for (let i = 0; i < map.data.length; i += 4) if ([0, 1, 2].every((n) => map.data[i + n] === shimmer.data[i + n])) shimmer.data.fill(0, i, i + 4);
-save("sea.png", shimmer);
+// Dos outros quadros, só os pixels que mudam em relação ao primeiro.
+const wind = new Pixels(map.width, map.height * gusts.length);
+gusts.forEach(({ data }, n) => {
+  for (let i = 0; i < data.length; i += 4) if ([0, 1, 2].some((c) => map.data[i + c] !== data[i + c])) wind.data.set(data.subarray(i, i + 4), n * data.length + i);
+});
+save("wind.png", wind);
 
 places.forEach(({ id }, index) => {
   const image = new Pixels(ARENA.width, ARENA.height);
@@ -713,6 +692,14 @@ for (const flat of [false, true]) {
 
 // Fundo da prévia de links (1200 x 630); o nome é escrito por opengraph-image.tsx.
 const card = new Pixels(1200, 630);
+for (const { x, y, width, height, draw } of actors) {
+  const image = new Pixels(width, height);
+  draw(image, 0);
+  for (let i = 0; i < image.data.length; i += 4) {
+    const color = [0, 1, 2, 3].map((n) => image.data[i + n].toString(16).padStart(2, "0")).join("");
+    if (image.data[i + 3]) map.dot(`#${color}`, x + ((i / 4) % width), y + Math.floor(i / 4 / width));
+  }
+}
 stamp(card, map, -168, -96, 2);
 const hero = new Pixels(HERO.width, HERO.height);
 drawHero(hero, 0, "idle");

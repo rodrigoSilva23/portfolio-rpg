@@ -1,30 +1,31 @@
 "use client";
 
-import { animate, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { animate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import * as m from "framer-motion/m";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { DRAGON, drawDragon } from "@/game/dragon";
 import { drawHero, HERO } from "@/game/hero";
 import { COMPANION, drawCompanion } from "@/game/oracle";
 import { looped, type Draw } from "@/game/pixels";
 import { useProgress } from "@/game/progress";
 import { CASTLE, DENSITY, LAST_STOP, routeTo, START, stopAt, WORLD, type Point } from "@/game/map";
-import { regions } from "@/game/regions";
+import { gearFrom, regions } from "@/game/regions";
 import { getSkill, profile } from "@/lib/content";
 import { chapterFor } from "@/lib/story";
 import { sectionUrl } from "@/lib/routes";
 import { Period } from "../period";
+import { Item } from "../sprite";
 import { Battle } from "./battle";
 import { focusHere } from "./focus";
 import { PixelCanvas } from "./pixel-canvas";
-
-const idle: Draw = (p, frame) => drawHero(p, frame, "idle");
-const walk: Draw = (p, frame) => drawHero(p, frame, "walk");
+import { Scenery } from "./scenery";
 
 const companion = looped(drawCompanion);
-/** Parada do boss final: vencido, ele acompanha o protagonista. */
-const ORACLE = "oraculo";
+const dragon = looped((p, frame) => drawDragon(p, frame, "fly"));
+/** O dragão segue o protagonista com um pequeno atraso. */
+const LAG = { stiffness: 90, damping: 16 };
 
 /** Pixels do mapa por segundo. */
 const SPEED = 62;
@@ -41,6 +42,7 @@ export function Journey() {
   const [at, setAt] = useState(-1);
   const [open, setOpen] = useState<number | null>(null);
   const [walking, setWalking] = useState(false);
+  const [bag, setBag] = useState(false);
   const [facing, setFacing] = useState(1);
   const x = useMotionValue(START[0]);
   const y = useMotionValue(START[1]);
@@ -74,11 +76,19 @@ export function Journey() {
   const heroX = useTransform(x, (value) => Math.round(value * scale));
   const heroY = useTransform(y, (value) => Math.round(value * scale));
 
+  const springX = useSpring(heroX, LAG);
+  const springY = useSpring(heroY, LAG);
+  const [petX, petY] = reduced ? [heroX, heroY] : [springX, springY];
+
+  const gear = useMemo(() => gearFrom(cleared), [cleared]);
+  const heroDraw = useMemo<Draw>(() => (p, frame) => drawHero(p, frame, walking ? "walk" : "idle", gear), [gear, walking]);
+
   const goTo = useCallback(
     async (target: number) => {
       const id = ++run.current;
       motion.current?.stop();
       setOpen(null);
+      setBag(false);
       const path: Point[] = [];
       if (target > at) for (let i = at + 1; i <= target; i++) path.push(...routeTo(i).slice(1));
       else for (let i = at; i > target; i--) path.push(...routeTo(i).reverse().slice(1));
@@ -123,7 +133,10 @@ export function Journey() {
   const choose = (index: number) => {
     if (walking) return;
     if (reachable(index)) void goTo(index);
-    else setOpen(index);
+    else {
+      setBag(false);
+      setOpen(index);
+    }
   };
 
   /** Retoma de onde o visitante parou: a última região vencida. */
@@ -150,17 +163,9 @@ export function Journey() {
     <div ref={frame} data-theme="dark" className="relative h-[calc(100dvh-5.75rem)] min-h-[34rem] overflow-clip bg-[#25307a] text-white lg:h-[calc(100dvh-4.5rem)]">
       {ready && !battling && (
         <m.div style={{ x: cameraX, y: cameraY }} className="absolute top-0 left-0">
-          {["map", "sea"].map((layer) => (
-            // eslint-disable-next-line @next/next/no-img-element -- pixel art: o otimizador borraria os pixels.
-            <img
-              key={layer}
-              src={`/journey/${layer}.png`}
-              alt=""
-              {...WORLD}
-              className={`max-w-none [image-rendering:pixelated] ${layer === "sea" ? "sea absolute top-0 left-0" : ""}`}
-              style={{ width: WORLD.width * scale, height: WORLD.height * scale }}
-            />
-          ))}
+          {/* eslint-disable-next-line @next/next/no-img-element -- pixel art: o otimizador borraria os pixels. */}
+          <img src="/journey/map.png" alt="" {...WORLD} className="max-w-none [image-rendering:pixelated]" style={{ width: WORLD.width * scale, height: WORLD.height * scale }} />
+          <Scenery scale={scale} />
           {screen === "map" && (
             <ol aria-label={t("map")}>
               {[...regions, null].map((region, index) => {
@@ -193,12 +198,26 @@ export function Journey() {
               })}
             </ol>
           )}
+          {gear.includes("dragon") && (
+            <m.div aria-hidden="true" style={{ x: petX, y: petY }} className="pointer-events-none absolute top-0 left-0">
+              <div
+                className="absolute transition-transform duration-300"
+                style={{
+                  left: (-DRAGON.width * heroScale) / 2,
+                  top: -(HERO.height - 4) * heroScale,
+                  transform: `translateX(${-facing * 38 * heroScale}px) scaleX(${facing})`,
+                }}
+              >
+                <PixelCanvas {...DRAGON} scale={heroScale} fps={12} draw={dragon} />
+              </div>
+            </m.div>
+          )}
           <m.div aria-hidden="true" style={{ x: heroX, y: heroY }} className="pointer-events-none absolute top-0 left-0">
             <div className="absolute" style={{ left: (-HERO.width * heroScale) / 2, top: -(HERO.height - 2) * heroScale, transform: `scaleX(${facing})` }}>
-              <PixelCanvas {...HERO} scale={heroScale} fps={walking ? 14 : 10} draw={walking ? walk : idle} />
+              <PixelCanvas {...HERO} scale={heroScale} fps={walking ? 14 : 10} draw={heroDraw} />
             </div>
-            {cleared.includes(ORACLE) && (
-              <div className="absolute" style={{ left: -HERO.width * heroScale * 0.95 * facing - (COMPANION.width * heroScale) / 2, top: -HERO.height * heroScale * 1.02 }}>
+            {gear.includes("oracle-eye") && (
+              <div className="absolute" style={{ left: HERO.width * heroScale * 0.8 * facing - (COMPANION.width * heroScale) / 2, top: -HERO.height * heroScale * 1.02 }}>
                 <PixelCanvas {...COMPANION} scale={heroScale} fps={10} draw={companion} />
               </div>
             )}
@@ -224,7 +243,17 @@ export function Journey() {
 
       {screen === "map" && (
         <div className="absolute inset-x-4 top-4 z-10 flex flex-wrap justify-end gap-3">
-          <p className="mr-auto self-center bg-[#160b28] px-3 py-1.5">{t("team", { count: cleared.length, total: regions.length })}</p>
+          <button
+            type="button"
+            aria-expanded={bag}
+            onClick={() => {
+              setOpen(null);
+              setBag(!bag);
+            }}
+            className="pixel-btn pixel-btn-ghost mr-auto"
+          >
+            {t("bag", { count: gear.length, total: regions.length })}
+          </button>
           {cleared.length > 0 && !walking && (
             <button
               type="button"
@@ -232,6 +261,7 @@ export function Journey() {
               onClick={() => {
                 reset();
                 setOpen(null);
+                setBag(false);
                 setAt(-1);
                 x.set(START[0]);
                 y.set(START[1]);
@@ -244,7 +274,41 @@ export function Journey() {
         </div>
       )}
 
-      {screen === "map" && open === null && !walking && (
+      {screen === "map" && bag && (
+        <section
+          aria-label={t("bagTitle")}
+          className="pixel-box absolute inset-x-6 top-24 z-20 mx-auto max-h-[calc(100%-8rem)] max-w-3xl overflow-y-auto px-5 py-4 max-sm:top-36 max-sm:max-h-[calc(100%-11rem)]"
+        >
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-[2rem] leading-none text-[#ffe08a]">{t("bagTitle")}</h2>
+            <button type="button" ref={focusHere} onClick={() => setBag(false)} className="pixel-btn">{t("close")}</button>
+          </div>
+          <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+            {regions.map(({ id, item, boss, name }) => {
+              const owned = gear.includes(item);
+              return (
+                <li key={id} className="flex items-center gap-4">
+                  <span className="grid size-14 shrink-0 place-items-center bg-[#35206a] shadow-[inset_0_0_0_3px_#5e44b8]">
+                    {owned ? <Item id={item} className="[--s:1.5]" /> : <span aria-hidden="true" className="text-3xl text-[#a79ecb]">?</span>}
+                  </span>
+                  <p className="leading-tight">
+                    {owned ? (
+                      <>
+                        <span className="block text-[#ffe08a]">{boss.reward.name[locale]}</span>
+                        {boss.reward.text[locale]}
+                      </>
+                    ) : (
+                      <span className="text-[#d9b3ff]">{t("emptySlot", { boss: name[locale] })}</span>
+                    )}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {screen === "map" && open === null && !bag && !walking && (
         <nav aria-label={t("map")} className="absolute inset-x-4 bottom-6 z-10 flex flex-wrap justify-center gap-4">
           {at > 0 && (
             <button type="button" onClick={() => choose(at - 1)} className="pixel-btn pixel-btn-ghost">
@@ -302,6 +366,7 @@ export function Journey() {
       {battling && (
         <Battle
           region={current}
+          gear={gear}
           width={view.width}
           height={view.height}
           onWin={() => clear(current.id)}

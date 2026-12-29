@@ -51,12 +51,21 @@ export function PixelCanvas({ width, height, scale, draw, fps = 0, frames = Infi
     };
     paint();
     if (!fps || reduced) return;
+    // Fora da câmera, a animação espera.
+    let seen = true;
+    const watcher = new IntersectionObserver((entries) => {
+      seen = entries[entries.length - 1].isIntersecting;
+    });
+    watcher.observe(canvas);
     const timer = setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || !seen) return;
       if (frame > frames) clearInterval(timer);
       else paint();
     }, 1000 / fps);
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      watcher.disconnect();
+    };
   }, [draw, fps, frames, reduced, still, scale, width, height]);
 
   return (

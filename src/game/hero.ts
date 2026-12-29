@@ -1,3 +1,4 @@
+import type { ItemId } from "./items";
 import type { Pixels, Ramp } from "./pixels";
 
 export const HERO = { width: 48, height: 64 };
@@ -8,15 +9,23 @@ const hair: Ramp = ["#120a0e", "#1f1416", "#2f2020", "#46312c"];
 const polo: Ramp = ["#16296f", "#2443a8", "#2f59cf", "#4474ee", "#79a1ff"];
 const trousers: Ramp = ["#1f2448", "#2e3563", "#3f4880", "#56619c"];
 const shoes: Ramp = ["#7a4c2c", "#a87040", "#cf9a62", "#ecc48c"];
+const bootTones: Ramp = ["#141f20", "#24332f", "#3a4e46", "#566f62", "#7f9a87"];
+/** Uma luva para cada verbo da API. */
+const getTones: Ramp = ["#0f4a34", "#1c7a4c", "#35b06a", "#74e09a", "#d0ffdc"];
+const postTones: Ramp = ["#6b3410", "#b05c18", "#ec9430", "#ffc25c", "#fff0b8"];
+const capeTones: Ramp = ["#3b2f7d", "#5a48ac", "#7f6cd4", "#a99af0"];
+const pythonBlue: Ramp = ["#1c3c68", "#2f6299", "#4584b6", "#7fb8e4"];
+const pythonYellow: Ramp = ["#b07c1c", "#e8b830", "#ffde57", "#fff3b0"];
 const edge = "#160b28";
 
 type Joint = [number, number];
 
 /**
- * Protagonista em três quartos, olhando para a direita.
+ * Protagonista em três quartos, olhando para a direita, com os itens que já ganhou.
  * Em `cast`, os quadros 0 a 4 preparam o golpe e os seguintes o soltam.
  */
-export function drawHero(p: Pixels, frame: number, pose: HeroPose) {
+export function drawHero(p: Pixels, frame: number, pose: HeroPose, gear: readonly ItemId[] = []) {
+  const has = (item: ItemId) => gear.includes(item);
   const walk = pose === "walk";
   const cycle = (frame / 8) * Math.PI * 2;
   const breath = Math.round(Math.sin(frame * 0.35) * 0.6 + 0.4);
@@ -34,14 +43,16 @@ export function drawHero(p: Pixels, frame: number, pose: HeroPose) {
     const foot: Joint = [hip + swing + spread, 57 - lift];
     p.part(edge, (q) => {
       q.limb(shade, [[hip + lean / 2, 43 + y, 4], [hip + (swing + spread) * 0.6 + (lift ? 1.5 : 0), 50 - lift / 2, 3.6], [foot[0], foot[1] - 1, 3]]);
-      q.ball(shoes, foot[0] + 2, foot[1] + 2, 5.2, 2.4, undefined, 2.6);
-      q.rect("#f4ead8", foot[0] - 3, foot[1] + 4, 11, 1);
+      if (has("boots")) q.limb(bootTones, [[foot[0], foot[1] - 5, 3.6], [foot[0], foot[1], 3.4]]);
+      q.ball(has("boots") ? bootTones : shoes, foot[0] + 2, foot[1] + 2, 5.2, 2.4, undefined, 2.6);
+      q.rect(has("boots") ? (frame % 6 < 3 ? "#f2ffc4" : "#8fe04a") : "#f4ead8", foot[0] - 3, foot[1] + 4, 11, 1);
+      if (has("boots")) q.rect("#8fe04a", foot[0] - 3, foot[1] - 6, 7, 1);
     });
   };
   const arm = (shoulder: Joint, elbow: Joint, hand: Joint, watch: boolean) =>
     p.part(edge, (q) => {
       q.limb(skin, [[...shoulder, 2.8], [...elbow, 2.7], [...hand, 2.2]]);
-      q.ball(skin, hand[0], hand[1], 2.9, 2.8);
+      q.ball(has("gloves") ? (watch ? getTones : postTones) : skin, hand[0], hand[1], has("gloves") ? 3.4 : 2.9, has("gloves") ? 3.2 : 2.8);
       const cuff: Joint = [shoulder[0] + (elbow[0] - shoulder[0]) * 0.55, shoulder[1] + (elbow[1] - shoulder[1]) * 0.55];
       q.limb(polo, [[...shoulder, 3.9], [...cuff, 3.7]]);
       if (!watch) return;
@@ -50,6 +61,11 @@ export function drawHero(p: Pixels, frame: number, pose: HeroPose) {
       q.rect("#28304c", wx - 1, wy, 2);
     });
 
+  if (has("cape"))
+    p.part(edge, (q) => {
+      const wind = Math.sin(frame * 0.35) * 1.5 + (walk ? 3 : casting ? 4 : 0);
+      q.poly(capeTones, [[cx - 9, 27 + y], [cx + 9, 27 + y], [cx + 14 - wind * 0.4, 53 + y], [cx + 6, 55 + y], [cx - 2, 53 + y], [cx - 9 - wind * 0.6, 56 + y], [cx - 16 - wind, 52 + y]], (x, py) => (Math.round(x + py * 0.35) % 6 === 0 ? -0.22 : 0));
+    });
   // Braço e perna de trás
   const swing = walk ? Math.sin(cycle) * 6 : 0;
   const back: Joint = [cx + 8, 32 + y];
@@ -76,6 +92,17 @@ export function drawHero(p: Pixels, frame: number, pose: HeroPose) {
   });
   for (let i = -7; i <= 7; i++) for (let j = 45; j < 48; j++) if (p.solid(cx + i, j + y)) p.tone(trousers, 0.62 - i * 0.04, cx + i, j + y);
 
+  if (has("cape")) p.part("#33376f", (q) => [-8, -4, 0, 4, 8].forEach((d) => q.ball(["#a9b2e0", "#dfe4fa", "#ffffff"], cx + d, 28 + y + (Math.abs(d) < 5 ? 1 : 0), 2.8, 2.2)));
+  if (has("amulet"))
+    p.part(edge, (q) => {
+      q.line("#ffd44a", cx - 2, 30 + y, cx + 2, 34 + y);
+      q.line("#ffd44a", cx + 7, 30 + y, cx + 3, 34 + y);
+      const [ax, ay] = [cx + 2, 37 + y];
+      q.disc("#101c3c", ax, ay, 4, 3.6);
+      [-1, 1].forEach((side) => q.line("#61dafb", ax - 2, ay - 2 * side, ax + 2, ay + 2 * side));
+      q.line("#61dafb", ax - 3, ay, ax + 3, ay);
+      q.dot("#ffffff", ax, ay);
+    });
   // Cabeça
   const [hx, hy] = [cx + 1 + (casting ? 1 : 0), 16 + y + (charging ? 1 : 0)];
   p.part(edge, (q) => {
@@ -126,6 +153,24 @@ export function drawHero(p: Pixels, frame: number, pose: HeroPose) {
     });
   });
 
+  if (has("crown"))
+    p.part(edge, (q) => {
+      q.poly(pythonBlue, [[hx - 9, hy - 6], [hx - 10, hy - 11], [hx - 5, hy - 9], [hx, hy - 13], [hx, hy - 6]]);
+      q.poly(pythonYellow, [[hx, hy - 6], [hx, hy - 13], [hx + 5, hy - 9], [hx + 10, hy - 11], [hx + 9, hy - 6]]);
+      q.disc("#160b28", hx, hy - 8, 2.6);
+      q.disc("#ffffff", hx, hy - 8, 1.6);
+    });
+  const shield = (x: number, sy: number) =>
+    p.part(edge, (q) => {
+      const hexagon = (r: number): Joint[] => [[x, sy - r], [x + r * 0.9, sy - r / 2], [x + r * 0.9, sy + r / 2], [x, sy + r], [x - r * 0.9, sy + r / 2], [x - r * 0.9, sy - r / 2]];
+      q.poly(["#565c8c", "#8f97c4", "#c9d0ee"], hexagon(8.5));
+      q.poly(["#2c7c38", "#4ca544", "#6db33f", "#82cc52"], hexagon(6.8));
+      q.ring("#ffffff", x, sy + 0.5, 3.4, 3.4, 1);
+      q.rect("#6db33f", x - 1, sy - 4, 3, 3);
+      q.rect("#ffffff", x, sy - 4, 1, 5);
+    });
+  if (has("shield") && !casting && !charging) shield(...((pose === "win" ? [cx + 13, 37 + y] : pose === "hurt" ? [cx + 14, 33 + y] : [cx + 13 + swing * 0.5, 40 + y]) as Joint));
+
   // Braço da frente, com o relógio
   const front: Joint = [cx - 8, 32 + y];
   if (charging) arm(front, [cx - 11, 38 + y], [cx - 1, 40 + y], true);
@@ -133,6 +178,8 @@ export function drawHero(p: Pixels, frame: number, pose: HeroPose) {
   else if (pose === "win") arm(front, [cx - 13, 37 + y], [cx - 7, 41 + y], true);
   else if (pose === "hurt") arm(front, [cx - 13, 35 + y], [cx - 12, 41 + y], true);
   else arm(front, [cx - 10 - swing * 0.4, 38 + y], [cx - 9 - swing, 43 + y], true);
+
+  if (has("shield") && (casting || charging)) shield(cx - 7, 37 + y);
 
   if (charging) {
     // Energia que se junta entre as mãos

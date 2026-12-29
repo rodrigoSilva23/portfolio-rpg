@@ -224,6 +224,97 @@ const drawings = {
     p.line("#ffffff", 13, 11, 16, 14, 2);
     p.line("#ffffff", 16, 14, 20, 8, 2);
   },
+  // Recompensas da jornada
+  amulet: (p) => {
+    // Átomo do React: três órbitas e o núcleo, no cordão
+    [-1, 1].forEach((side) => p.line(gold[3], 16 + side * 9, 1, 16 + side * 3, 7));
+    p.disc("#101c3c", 16, 18, 13, 12);
+    [0, 1, 2].forEach((orbit) => {
+      const tilt = (orbit / 3) * Math.PI;
+      for (let i = 0; i < 90; i++) {
+        const a = (i / 90) * Math.PI * 2;
+        const [x, y] = [Math.cos(a) * 11.5, Math.sin(a) * 4.2];
+        p.dot("#61dafb", Math.round(16 + x * Math.cos(tilt) - y * Math.sin(tilt)), Math.round(18 + x * Math.sin(tilt) + y * Math.cos(tilt)));
+      }
+    });
+    p.ball(["#37abe0", "#86e8ff", "#ffffff"], 16, 18, 2.6);
+  },
+  dragon: (p) => {
+    // Ovo rachado, com o filhote espiando
+    p.ball(paper, 16, 19, 10, 11);
+    [[10, 24], [21, 21], [17, 27]].forEach(([x, y]) => p.ball(["#a82424", "#d43c2a", "#f0623a"], x, y, 2));
+    p.poly(INKY, [[6, 15], [10, 18], [13, 14], [16, 18], [20, 14], [23, 18], [26, 15], [24, 8], [16, 5], [8, 8]]);
+    p.ball(["#761620", "#a82424", "#d43c2a", "#f0623a", "#ff9a5c"], 16, 11, 8, 6);
+    [10, 22].forEach((x) => p.poly(gold, [[x - 2, 7], [x, 1], [x + 2, 7]]));
+    [12, 19].forEach((x) => {
+      p.rect("#ffffff", x, 9, 3, 4);
+      p.rect(INKY, x + 1, 10, 2, 3);
+    });
+  },
+  cape: (p) => {
+    // Manto do PHP, com a tag de abertura bordada
+    p.poly(["#3b2f7d", "#5a48ac", "#7f6cd4", "#a99af0"], [[8, 7], [24, 7], [30, 28], [23, 27], [16, 30], [9, 27], [2, 28]]);
+    for (let x = 7; x < 27; x += 3) p.ball(["#a9b2e0", "#dfe4fa", "#ffffff"], x, 6 + (x % 2), 3);
+    [0, 1].forEach((d) => {
+      p.line("#ffffff", 13 + d, 13, 8 + d, 18);
+      p.line("#ffffff", 8 + d, 18, 13 + d, 23);
+    });
+    p.rect("#ffd44a", 17, 12, 6, 2);
+    p.rect("#ffd44a", 22, 13, 2, 4);
+    p.rect("#ffd44a", 19, 17, 4, 2);
+    p.rect("#ffd44a", 19, 18, 2, 3);
+    p.rect("#ffd44a", 19, 23, 2, 2);
+  },
+  shield: (p) => {
+    // Hexágono do Spring Boot, com o símbolo de ligar
+    p.poly(steel, [[16, 2], [29, 9], [29, 23], [16, 30], [3, 23], [3, 9]]);
+    p.poly(["#2c7c38", "#4ca544", "#6db33f", "#82cc52"], [[16, 5], [26, 11], [26, 21], [16, 27], [6, 21], [6, 11]]);
+    p.ring("#ffffff", 16, 17, 6, 6, 2);
+    p.rect("#6db33f", 13, 9, 7, 5);
+    p.rect("#ffffff", 15, 9, 2, 8);
+  },
+  gloves: (p) => {
+    // GET puxa (seta para baixo) e POST envia (seta para cima)
+    ([[9, 0, ["#0f4a34", "#1c7a4c", "#35b06a", "#74e09a", "#d0ffdc"], 1], [22, 5, ["#6b3410", "#b05c18", "#ec9430", "#ffc25c", "#fff0b8"], -1]] as const).forEach(([x, y, tones, way]) => {
+      [-4, -1, 2, 5].forEach((d, i) => p.limb(tones, [[x + d - 1, 13 + y, 1.6], [x + d - 1, 6 + y - (i % 3 ? 2 : 0), 1.4]]));
+      p.ball(tones, x, 14 + y, 6, 5);
+      p.poly(steel, [[x - 5, 19 + y], [x + 5, 19 + y], [x + 6, 23 + y], [x - 6, 23 + y]]);
+      p.rect("#ffffff", x - 1, 10 + y, 2, 8);
+      [1, 2, 3].forEach((k) => p.rect("#ffffff", x - k, 14 + y + way * (4 - k), k * 2, 1));
+    });
+  },
+  boots: (p) => {
+    // Verde do Node.js, com o hexágono no cano
+    [[2, 2], [14, 7]].forEach(([x, y]) => {
+      box(p, ["#24332f", "#3a4e46", "#566f62", "#7f9a87"], x + 1, y, 9, 14);
+      p.ball(["#24332f", "#3a4e46", "#566f62", "#7f9a87"], x + 8, y + 17, 7, 4, undefined, 3);
+      p.rect("#8fe04a", x + 1, y + 20, 15, 2);
+      p.rect("#f2ffc4", x + 4, y + 20, 4);
+      p.poly("#8fe04a", [[x + 5, y + 2], [x + 9, y + 4], [x + 9, y + 9], [x + 5, y + 11], [x + 2, y + 9], [x + 2, y + 4]]);
+      p.rect("#24332f", x + 5, y + 5, 2, 3);
+    });
+  },
+  crown: (p) => {
+    // Azul e amarelo do Python, com o relógio do Celery Beat
+    p.poly(["#1c3c68", "#2f6299", "#4584b6", "#7fb8e4"], [[4, 27], [3, 9], [9, 16], [16, 4], [16, 27]]);
+    p.poly(["#b07c1c", "#e8b830", "#ffde57", "#fff3b0"], [[16, 27], [16, 4], [23, 16], [29, 9], [28, 27]]);
+    p.disc(INKY, 16, 19, 6.5);
+    p.disc("#ffffff", 16, 19, 5);
+    p.line(INKY, 16, 19, 16, 16);
+    p.line(INKY, 16, 19, 18, 20);
+  },
+  "oracle-eye": (p) => {
+    // O olho da IA lendo um documento
+    p.poly(paper, [[5, 2], [22, 2], [27, 7], [27, 30], [5, 30]]);
+    p.poly(paper[1], [[22, 2], [27, 7], [22, 7]]);
+    [5, 8].forEach((y) => p.rect("#6a5a8c", 8, y, y > 5 ? 15 : 11, 1));
+    [24, 27].forEach((y) => p.rect("#6a5a8c", 8, y, y > 24 ? 10 : 16, 1));
+    p.ball(["#4c1a9c", "#7f3ae0", "#b070ff"], 16, 16, 11, 7);
+    p.ball(["#c4cdf0", "#ffffff"], 16, 16, 8.5, 5);
+    p.disc("#4a80ea", 16, 16, 4);
+    p.disc(INKY, 16, 16, 2);
+    p.rect("#ffffff", 14, 13, 2, 2);
+  },
 } satisfies Record<string, (p: Pixels) => void>;
 
 export type ItemId = keyof typeof drawings;

@@ -550,6 +550,32 @@ const moves = {
 export type MoveFx = keyof typeof moves;
 export const moveEffects: Record<string, Effect> = moves;
 
+/** O dragão completa o golpe: sopra uma bola de fogo logo depois do impacto. */
+export const PET = { launch: 21, impact: 32, end: 56 };
+export const petFire: Effect = (p, t, aim) => {
+  const k = span(t, PET.launch, PET.impact);
+  if (k > 0 && k < 1) {
+    for (let g = 7; g >= 0; g--) {
+      const [x, y] = arc(aim, Math.max(0, k - g * 0.045), 22);
+      p.disc(g > 5 ? "#a8242488" : g > 3 ? "#ff7a2e" : g > 1 ? "#ffc53d" : "#fff2b0", x + (hash(g, t) - 0.5) * 5, y + (hash(t, g) - 0.5) * 5, 10 - g);
+    }
+    const [x, y] = arc(aim, k, 22);
+    p.disc("#ffffff", x, y, 4.5);
+  }
+  impact(p, aim.to, t - PET.impact, gold, 1, 8);
+};
+/** O dragão abre as asas de fogo e apara o ataque. */
+export const petGuard: Effect = (p, t, { to: [x, y] }) => {
+  const k = span(t, FX.impact - 6, FX.impact) - span(t, FX.impact + 10, FX.impact + 18);
+  if (k <= 0) return;
+  for (let i = -9; i <= 9; i++) {
+    const a = (i / 9) * 1.15;
+    const r = 34 * k + (hash(i, t >> 1) - 0.5) * 4;
+    p.disc(i % 2 ? "#ff7a2e" : "#ffc53d", x + Math.cos(a) * r, y + Math.sin(a) * r * 1.15, 4);
+    p.disc("#fff2b0", x + Math.cos(a) * (r - 3), y + Math.sin(a) * (r - 3) * 1.15, 2);
+  }
+};
+
 /** Ataque de cada boss, da boca dele até o protagonista. As chaves são ids de `skills.json`. */
 export const bossEffects: Record<string, Effect> = {
   /** Orbes que se repetem sem parar. */

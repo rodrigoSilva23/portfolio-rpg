@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 
 const KEY = "journey";
 const EVENT = "journey-progress";
@@ -32,7 +32,7 @@ const subscribe = (notify: () => void) => {
 /** Trabalhos cujos bosses já foram vencidos, guardados no navegador. */
 export function useProgress() {
   const saved = useSyncExternalStore(subscribe, read, () => "");
-  const cleared = saved ? saved.split(",") : [];
+  const cleared = useMemo(() => (saved ? saved.split(",") : []), [saved]);
   return {
     cleared,
     clear: (jobId: string) => !cleared.includes(jobId) && write([...cleared, jobId].join(",")),

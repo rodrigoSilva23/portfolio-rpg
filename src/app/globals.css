@@ -248,12 +248,15 @@
     background: #4a2e8f;
   }
 }
-.sea {
-  animation: sea 1.6s steps(1) infinite;
+.traveler {
+  animation: travel linear infinite;
 }
-@keyframes sea {
-  50% {
-    opacity: 0;
+@keyframes travel {
+  from {
+    transform: translateX(var(--from));
+  }
+  to {
+    transform: translateX(var(--to));
   }
 }
 .fx-lunge-back {
@@ -271,6 +274,19 @@
 }
 .fx-damage {
   animation: damage 1100ms steps(14) var(--impact) both;
+}
+.fx-reward {
+  animation: reward 700ms steps(12) 500ms both;
+}
+@keyframes reward {
+  from {
+    opacity: 0;
+    transform: translateY(70%) scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-18%) scale(1.15);
+  }
 }
 .fx-blink {
   animation: soft-blink 1s steps(2) infinite;
