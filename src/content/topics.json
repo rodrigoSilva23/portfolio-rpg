@@ -1,0 +1,189 @@
+[
+  {
+    "id": "backend",
+    "name": {
+      "pt": "backend",
+      "en": "backend"
+    },
+    "aliases": [
+      "back end",
+      "servidor",
+      "server"
+    ]
+  },
+  {
+    "id": "frontend",
+    "name": {
+      "pt": "front-end",
+      "en": "front end"
+    },
+    "aliases": [
+      "front end",
+      "frontend",
+      "interface",
+      "ui"
+    ]
+  },
+  {
+    "id": "mobile",
+    "name": {
+      "pt": "mobile",
+      "en": "mobile"
+    },
+    "aliases": [
+      "aplicativo",
+      "app",
+      "celular",
+      "android",
+      "ios"
+    ]
+  },
+  {
+    "id": "database",
+    "name": {
+      "pt": "banco de dados",
+      "en": "databases"
+    },
+    "aliases": [
+      "banco de dado",
+      "banco",
+      "database",
+      "bd",
+      "db"
+    ]
+  },
+  {
+    "id": "automation",
+    "name": {
+      "pt": "automação",
+      "en": "automation"
+    },
+    "aliases": [
+      "automação",
+      "automatizar",
+      "automation",
+      "automate",
+      "agendamento",
+      "schedule",
+      "relatório",
+      "report"
+    ]
+  },
+  {
+    "id": "integration",
+    "name": {
+      "pt": "integração de sistemas",
+      "en": "systems integration"
+    },
+    "aliases": [
+      "integração",
+      "integrar",
+      "integration",
+      "integrate"
+    ]
+  },
+  {
+    "id": "business-rules",
+    "name": {
+      "pt": "requisitos e regras de negócio",
+      "en": "requirements and business rules"
+    },
+    "aliases": [
+      "regra de negócio",
+      "requisito",
+      "business rule",
+      "requirement",
+      "negócio",
+      "business",
+      "cliente",
+      "client"
+    ]
+  },
+  {
+    "id": "public-sector",
+    "name": {
+      "pt": "setor público",
+      "en": "public sector"
+    },
+    "aliases": [
+      "setor público",
+      "governo",
+      "público",
+      "public sector",
+      "government"
+    ]
+  },
+  {
+    "id": "open-source",
+    "name": {
+      "pt": "open source",
+      "en": "open source"
+    },
+    "aliases": [
+      "código aberto",
+      "opensource"
+    ]
+  },
+  {
+    "id": "code-review",
+    "name": {
+      "pt": "revisão de código",
+      "en": "code review"
+    },
+    "aliases": [
+      "revisão de código",
+      "revisão",
+      "review"
+    ]
+  },
+  {
+    "id": "architecture",
+    "name": {
+      "pt": "arquitetura",
+      "en": "architecture"
+    },
+    "aliases": [
+      "arquitetura",
+      "escalabilidade",
+      "scalability",
+      "distribuído",
+      "distributed"
+    ]
+  },
+  {
+    "id": "realtime",
+    "name": {
+      "pt": "tempo real",
+      "en": "real time"
+    },
+    "aliases": [
+      "tempo real",
+      "realtime",
+      "real time"
+    ]
+  },
+  {
+    "id": "scraping",
+    "name": {
+      "pt": "web scraping",
+      "en": "web scraping"
+    },
+    "aliases": [
+      "scraping",
+      "web scraping",
+      "crawler"
+    ]
+  },
+  {
+    "id": "performance",
+    "name": {
+      "pt": "performance",
+      "en": "performance"
+    },
+    "aliases": [
+      "desempenho",
+      "otimização",
+      "optimization"
+    ]
+  }
+]

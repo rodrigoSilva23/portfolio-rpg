@@ -1,0 +1,238 @@
+[
+  {
+    "id": "nodejs",
+    "name": {
+      "pt": "Node.js",
+      "en": "Node.js"
+    },
+    "group": "backend",
+    "aliases": [
+      "node"
+    ]
+  },
+  {
+    "id": "nestjs",
+    "name": {
+      "pt": "NestJS",
+      "en": "NestJS"
+    },
+    "group": "backend",
+    "aliases": [
+      "nest"
+    ]
+  },
+  {
+    "id": "laravel",
+    "name": {
+      "pt": "Laravel",
+      "en": "Laravel"
+    },
+    "group": "backend",
+    "aliases": []
+  },
+  {
+    "id": "php",
+    "name": {
+      "pt": "PHP",
+      "en": "PHP"
+    },
+    "group": "backend",
+    "aliases": []
+  },
+  {
+    "id": "spring-boot",
+    "name": {
+      "pt": "Spring Boot",
+      "en": "Spring Boot"
+    },
+    "group": "backend",
+    "aliases": [
+      "java",
+      "spring"
+    ]
+  },
+  {
+    "id": "codeigniter",
+    "name": {
+      "pt": "CodeIgniter",
+      "en": "CodeIgniter"
+    },
+    "group": "backend",
+    "aliases": []
+  },
+  {
+    "id": "adianti",
+    "name": {
+      "pt": "Adianti",
+      "en": "Adianti"
+    },
+    "group": "backend",
+    "aliases": [
+      "adianti framework"
+    ]
+  },
+  {
+    "id": "python",
+    "name": {
+      "pt": "Python",
+      "en": "Python"
+    },
+    "group": "backend",
+    "aliases": []
+  },
+  {
+    "id": "celery",
+    "name": {
+      "pt": "Celery",
+      "en": "Celery"
+    },
+    "group": "backend",
+    "aliases": [
+      "celery beat"
+    ]
+  },
+  {
+    "id": "nextjs",
+    "name": {
+      "pt": "Next.js",
+      "en": "Next.js"
+    },
+    "group": "frontend",
+    "aliases": [
+      "next"
+    ]
+  },
+  {
+    "id": "react",
+    "name": {
+      "pt": "React",
+      "en": "React"
+    },
+    "group": "frontend",
+    "aliases": [
+      "reactjs"
+    ]
+  },
+  {
+    "id": "angular",
+    "name": {
+      "pt": "Angular",
+      "en": "Angular"
+    },
+    "group": "frontend",
+    "aliases": []
+  },
+  {
+    "id": "jquery",
+    "name": {
+      "pt": "jQuery",
+      "en": "jQuery"
+    },
+    "group": "frontend",
+    "aliases": []
+  },
+  {
+    "id": "react-native",
+    "name": {
+      "pt": "React Native",
+      "en": "React Native"
+    },
+    "group": "mobile",
+    "aliases": []
+  },
+  {
+    "id": "flutter",
+    "name": {
+      "pt": "Flutter",
+      "en": "Flutter"
+    },
+    "group": "mobile",
+    "aliases": [
+      "dart"
+    ]
+  },
+  {
+    "id": "mysql",
+    "name": {
+      "pt": "MySQL",
+      "en": "MySQL"
+    },
+    "group": "infra",
+    "aliases": [
+      "sql"
+    ]
+  },
+  {
+    "id": "docker",
+    "name": {
+      "pt": "Docker",
+      "en": "Docker"
+    },
+    "group": "infra",
+    "aliases": [
+      "container",
+      "conteiner",
+      "containerização"
+    ]
+  },
+  {
+    "id": "rest",
+    "name": {
+      "pt": "APIs REST",
+      "en": "REST APIs"
+    },
+    "group": "architecture",
+    "aliases": [
+      "api",
+      "rest",
+      "restful",
+      "endpoint"
+    ]
+  },
+  {
+    "id": "microservices",
+    "name": {
+      "pt": "Microsserviços",
+      "en": "Microservices"
+    },
+    "group": "architecture",
+    "aliases": [
+      "microserviço",
+      "microsserviço",
+      "microservice"
+    ]
+  },
+  {
+    "id": "events",
+    "name": {
+      "pt": "Eventos e mensageria",
+      "en": "Events and messaging"
+    },
+    "group": "architecture",
+    "aliases": [
+      "evento",
+      "event",
+      "event driven",
+      "mensageria",
+      "messaging",
+      "fila",
+      "queue",
+      "assíncrono",
+      "async",
+      "streaming"
+    ]
+  },
+  {
+    "id": "scrum",
+    "name": {
+      "pt": "Scrum",
+      "en": "Scrum"
+    },
+    "group": "architecture",
+    "aliases": [
+      "agile",
+      "ágil",
+      "ágeis"
+    ]
+  }
+]

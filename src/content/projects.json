@@ -1,0 +1,247 @@
+[
+  {
+    "slug": "plataforma-de-eventos",
+    "jobId": "aquarela",
+    "title": {
+      "pt": "Plataforma orientada a eventos",
+      "en": "Event-driven platform"
+    },
+    "summary": {
+      "pt": "Plataforma web e mobile da Aquarela, em que os microsserviços conversam por eventos.",
+      "en": "Aquarela's web and mobile platform, where microservices talk through events."
+    },
+    "flow": [
+      {
+        "name": {
+          "pt": "Next.js, React Native",
+          "en": "Next.js, React Native"
+        },
+        "does": {
+          "pt": "Interfaces web e mobile",
+          "en": "Web and mobile interfaces"
+        }
+      },
+      {
+        "name": {
+          "pt": "NestJS",
+          "en": "NestJS"
+        },
+        "does": {
+          "pt": "APIs REST",
+          "en": "REST APIs"
+        }
+      },
+      {
+        "name": {
+          "pt": "Node.js",
+          "en": "Node.js"
+        },
+        "does": {
+          "pt": "Eventos entre os serviços",
+          "en": "Events between services"
+        }
+      },
+      {
+        "name": {
+          "pt": "Python",
+          "en": "Python"
+        },
+        "does": {
+          "pt": "Relatórios automáticos",
+          "en": "Automated reports"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "slug": "conferencia-de-documentos",
+    "jobId": "smartwork",
+    "title": {
+      "pt": "Conferência de documentos",
+      "en": "Document checking"
+    },
+    "summary": {
+      "pt": "Automação da SmartWork que confere documentos em tarefas agendadas e mostra o andamento aos usuários.",
+      "en": "SmartWork automation that checks documents in scheduled tasks and shows users the progress."
+    },
+    "flow": [
+      {
+        "name": {
+          "pt": "React",
+          "en": "React"
+        },
+        "does": {
+          "pt": "Acompanhamento dos processos",
+          "en": "Process tracking"
+        }
+      },
+      {
+        "name": {
+          "pt": "Laravel",
+          "en": "Laravel"
+        },
+        "does": {
+          "pt": "Endpoints entre os módulos",
+          "en": "Endpoints between modules"
+        }
+      },
+      {
+        "name": {
+          "pt": "Celery Beat",
+          "en": "Celery Beat"
+        },
+        "does": {
+          "pt": "Tarefas periódicas em Python",
+          "en": "Periodic tasks in Python"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "slug": "pgcomp-dashboard",
+    "jobId": "ufba",
+    "title": {
+      "pt": "PGCOMP Dashboard",
+      "en": "PGCOMP Dashboard"
+    },
+    "summary": {
+      "pt": "Projeto open source da UFBA que reúne dados acadêmicos de fontes externas e os apresenta em um dashboard.",
+      "en": "UFBA open source project that gathers academic data from external sources and presents it in a dashboard."
+    },
+    "flow": [
+      {
+        "name": {
+          "pt": "Scraping",
+          "en": "Scraping"
+        },
+        "does": {
+          "pt": "Fontes acadêmicas externas",
+          "en": "External academic sources"
+        }
+      },
+      {
+        "name": {
+          "pt": "Schedules",
+          "en": "Schedules"
+        },
+        "does": {
+          "pt": "Sincronização periódica",
+          "en": "Periodic sync"
+        }
+      },
+      {
+        "name": {
+          "pt": "Laravel",
+          "en": "Laravel"
+        },
+        "does": {
+          "pt": "API com dados estruturados",
+          "en": "API with structured data"
+        }
+      },
+      {
+        "name": {
+          "pt": "Dashboard",
+          "en": "Dashboard"
+        },
+        "does": {
+          "pt": "Visualização dos dados",
+          "en": "Data visualization"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "slug": "integracoes-justica-federal",
+    "jobId": "justica-federal",
+    "title": {
+      "pt": "Integrações da Justiça Federal",
+      "en": "Federal Court integrations"
+    },
+    "summary": {
+      "pt": "Microsserviços, mensageria e interfaces que conectam plataformas da Justiça Federal na Bahia.",
+      "en": "Microservices, messaging and interfaces that connect Federal Court platforms in Bahia."
+    },
+    "flow": [
+      {
+        "name": {
+          "pt": "Angular",
+          "en": "Angular"
+        },
+        "does": {
+          "pt": "Interfaces responsivas",
+          "en": "Responsive interfaces"
+        }
+      },
+      {
+        "name": {
+          "pt": "Spring Boot, Laravel",
+          "en": "Spring Boot, Laravel"
+        },
+        "does": {
+          "pt": "Microsserviços",
+          "en": "Microservices"
+        }
+      },
+      {
+        "name": {
+          "pt": "Mensageria",
+          "en": "Messaging"
+        },
+        "does": {
+          "pt": "Troca de dados entre plataformas",
+          "en": "Data exchange between platforms"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "slug": "apps-flash-entregas",
+    "jobId": "flash-entregas",
+    "title": {
+      "pt": "Apps da Flash Entregas",
+      "en": "Flash Entregas apps"
+    },
+    "summary": {
+      "pt": "Aplicativos web e mobile usados nas operações da Flash Entregas.",
+      "en": "Web and mobile applications used in Flash Entregas operations."
+    },
+    "flow": [
+      {
+        "name": {
+          "pt": "Flutter, jQuery",
+          "en": "Flutter, jQuery"
+        },
+        "does": {
+          "pt": "Aplicativo mobile e telas web",
+          "en": "Mobile app and web screens"
+        }
+      },
+      {
+        "name": {
+          "pt": "Laravel, CodeIgniter",
+          "en": "Laravel, CodeIgniter"
+        },
+        "does": {
+          "pt": "Backend",
+          "en": "Backend"
+        }
+      },
+      {
+        "name": {
+          "pt": "MySQL",
+          "en": "MySQL"
+        },
+        "does": {
+          "pt": "Dados da operação",
+          "en": "Operations data"
+        }
+      }
+    ],
+    "links": []
+  }
+]

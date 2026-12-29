@@ -1,0 +1,117 @@
+{
+  "Meta": {
+    "title": "Rodrigo dos Santos Silva, desenvolvedor full stack",
+    "description": "Portfólio de Rodrigo dos Santos Silva em forma de RPG: cada trabalho é uma região e cada tecnologia, um boss."
+  },
+  "Nav": {
+    "label": "Navegação principal",
+    "home": "Jornada",
+    "projects": "Projetos",
+    "stack": "Stack",
+    "experience": "Experiência",
+    "contact": "Contato",
+    "skip": "Pular para o conteúdo",
+    "themeLight": "Usar tema claro",
+    "themeDark": "Usar tema escuro",
+    "language": "View in English",
+    "breadcrumb": "Você está em"
+  },
+  "Journey": {
+    "tagline": "Portfólio RPG",
+    "subtitle": "Desenvolvedor full stack em uma aventura de 2021 até hoje",
+    "start": "Iniciar jornada",
+    "resume": "Continuar jornada",
+    "cv": "Ver currículo",
+    "goTo": "Ir para {name}",
+    "previousRegion": "Região anterior",
+    "map": "Mapa da jornada",
+    "region": "Região {number}: {name}",
+    "cleared": "Vencida",
+    "locked": "Bloqueada",
+    "blocked": "Vença a região anterior para abrir este caminho.",
+    "boss": "Boss: {boss}",
+    "fight": "Enfrentar {boss}",
+    "skip": "Pular batalha",
+    "close": "Fechar",
+    "next": "Continuar",
+    "choose": "O que Rodrigo vai fazer?",
+    "hero": "Rodrigo",
+    "defeated": "Vitória contra {boss}!",
+    "joined": "Na equipe agora: {boss}",
+    "back": "Voltar ao mapa",
+    "experience": "Ver a experiência completa",
+    "reset": "Recomeçar",
+    "health": "Vida de {name}",
+    "battle": "Batalha contra {boss}",
+    "hint": "Vença o boss com o que foi feito neste trabalho.",
+    "team": "Equipe: {count} de {total}",
+    "castle": "Próxima missão",
+    "end": "Fim desta jornada",
+    "endText": "Sete regiões, sete bosses e uma equipe completa. A próxima missão pode ser na sua empresa.",
+    "contact": "Falar comigo",
+    "summary": "Resumo da carreira",
+    "carried": "Aliado de viagem: {skill}"
+  },
+  "Ask": {
+    "open": "Pergunte sobre projetos ou experiência",
+    "openShort": "Perguntar",
+    "title": "O que você procura?",
+    "placeholder": "Ex.: projetos com banco de dados e backend",
+    "close": "Fechar",
+    "empty": "Experimente uma destas perguntas:",
+    "suggestions": [
+      "Projetos com banco de dados e backend",
+      "Qual a sua experiência com regras de negócio?",
+      "Onde você usou Python?",
+      "Como entro em contato?"
+    ],
+    "found": "{count, plural, one {# trabalho envolve} other {# trabalhos envolvem}} {terms}.",
+    "section": "Isto está em {section}.",
+    "none": "Não encontrei isso no portfólio. Tente uma tecnologia, uma empresa ou um tema, como “Laravel” ou “mobile”.",
+    "project": "Projeto",
+    "job": "Experiência",
+    "skill": "Tecnologia",
+    "page": "Página",
+    "results": "Resultados",
+    "education": "Formação"
+  },
+  "Projects": {
+    "title": "Projetos e arquitetura",
+    "intro": "Cinco sistemas em que trabalhei, com as partes que os compõem e as tecnologias que usei.",
+    "flow": "Como as partes se conectam",
+    "did": "O que eu fiz",
+    "tech": "Tecnologias",
+    "related": "Projetos conectados",
+    "shared": "Em comum: {skills}",
+    "all": "Todos os projetos"
+  },
+  "Stack": {
+    "title": "Stack e habilidades",
+    "intro": "Cada tecnologia aponta para os trabalhos em que eu a usei.",
+    "backend": "Backend",
+    "frontend": "Front-end",
+    "mobile": "Mobile",
+    "infra": "Dados e infraestrutura",
+    "architecture": "Arquitetura e processo"
+  },
+  "Experience": {
+    "title": "Experiência e trajetória",
+    "intro": "De landing pages em React, em 2021, a plataformas de microsserviços.",
+    "education": "Formação",
+    "seeProject": "Ver o projeto {title}",
+    "to": "a",
+    "now": "até hoje"
+  },
+  "Contact": {
+    "title": "Vamos conversar",
+    "intro": "O e-mail é o melhor caminho para falar comigo sobre vagas, projetos ou open source.",
+    "copy": "Copiar e-mail",
+    "copied": "E-mail copiado",
+    "copyFailed": "Não foi possível copiar. Selecione o endereço acima."
+  },
+  "NotFound": {
+    "title": "Este caminho não está no mapa",
+    "body": "O endereço pode ter mudado. Volte para a jornada e escolha outro rumo.",
+    "back": "Voltar para a jornada"
+  }
+}

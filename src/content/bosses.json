@@ -1,0 +1,373 @@
+{
+  "green-servicos": {
+    "skill": "react",
+    "title": {
+      "pt": "Senhor dos Re-renders",
+      "en": "Lord of Re-renders"
+    },
+    "intro": {
+      "pt": "Um núcleo de energia bloqueia a estrada. React quer testar você!",
+      "en": "A core of pure energy blocks the road. React wants to test you!"
+    },
+    "moves": [
+      {
+        "name": {
+          "pt": "Criar páginas",
+          "en": "Build pages"
+        },
+        "log": {
+          "pt": "Rodrigo criou novas páginas com React. Acerto em cheio!",
+          "en": "Rodrigo built new pages with React. Direct hit!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Otimizar landing page",
+          "en": "Optimize landing page"
+        },
+        "log": {
+          "pt": "Rodrigo otimizou homepages e landing pages. React ficou mais leve!",
+          "en": "Rodrigo optimized homepages and landing pages. React got lighter!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Lançar funcionalidade",
+          "en": "Ship a feature"
+        },
+        "log": {
+          "pt": "Rodrigo lançou novas funcionalidades nos produtos da empresa. Golpe crítico!",
+          "en": "Rodrigo shipped new features in the company's products. Critical hit!"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "pt": "React usou Re-render Infinito! A tela inteira piscou.",
+        "en": "React used Infinite Re-render! The whole screen flickered."
+      },
+      {
+        "pt": "React invocou uma lista sem key! Que confusão.",
+        "en": "React summoned a list without keys! What a mess."
+      }
+    ]
+  },
+  "flash-entregas": {
+    "skill": "laravel",
+    "title": {
+      "pt": "Dragão Ferreiro",
+      "en": "Blacksmith Dragon"
+    },
+    "intro": {
+      "pt": "O chão esquenta. Laravel ergue o martelo na forja!",
+      "en": "The ground heats up. Laravel raises the forge hammer!"
+    },
+    "moves": [
+      {
+        "name": {
+          "pt": "Criar app web",
+          "en": "Build web app"
+        },
+        "log": {
+          "pt": "Rodrigo criou aplicativos com Laravel e CodeIgniter. A forja tremeu!",
+          "en": "Rodrigo built applications with Laravel and CodeIgniter. The forge shook!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Interface em Flutter",
+          "en": "Flutter interface"
+        },
+        "log": {
+          "pt": "Rodrigo fez as interfaces mobile com Flutter. Golpe aéreo!",
+          "en": "Rodrigo built the mobile interfaces with Flutter. Aerial strike!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Banco em MySQL",
+          "en": "MySQL database"
+        },
+        "log": {
+          "pt": "Rodrigo pôs os dados da operação em MySQL. Golpe crítico!",
+          "en": "Rodrigo put the operations data in MySQL. Critical hit!"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "pt": "Laravel cuspiu uma migration sem rollback!",
+        "en": "Laravel breathed out a migration with no rollback!"
+      },
+      {
+        "pt": "Laravel invocou o temível problema N+1!",
+        "en": "Laravel summoned the dreaded N+1 problem!"
+      }
+    ]
+  },
+  "tech-system": {
+    "skill": "php",
+    "title": {
+      "pt": "Mamute Ancestral",
+      "en": "Elder Mammoth"
+    },
+    "intro": {
+      "pt": "Um gigante de outra era desperta. PHP está aqui desde sempre!",
+      "en": "A giant from another age awakens. PHP has always been here!"
+    },
+    "moves": [
+      {
+        "name": {
+          "pt": "App em Adianti",
+          "en": "Adianti app"
+        },
+        "log": {
+          "pt": "Rodrigo criou aplicativos web com PHP e Adianti. Em cheio!",
+          "en": "Rodrigo built web applications with PHP and Adianti. Direct hit!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Revisar código",
+          "en": "Review code"
+        },
+        "log": {
+          "pt": "Rodrigo revisou o código da equipe. A defesa do PHP caiu!",
+          "en": "Rodrigo reviewed the team's code. PHP's defense dropped!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Organizar com Scrum",
+          "en": "Organize with Scrum"
+        },
+        "log": {
+          "pt": "Rodrigo organizou os projetos com Scrum. Golpe crítico!",
+          "en": "Rodrigo organized the projects with Scrum. Critical hit!"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "pt": "PHP trocou a ordem dos parâmetros! Era agulha ou palheiro?",
+        "en": "PHP swapped the parameter order! Was it needle or haystack?"
+      },
+      {
+        "pt": "PHP disse que \"0\" é falso! Que confusão.",
+        "en": "PHP said \"0\" is false! How confusing."
+      }
+    ]
+  },
+  "justica-federal": {
+    "skill": "spring-boot",
+    "title": {
+      "pt": "Guardião da Primavera",
+      "en": "Guardian of Spring"
+    },
+    "intro": {
+      "pt": "As raízes se movem no salão. Spring Boot acordou!",
+      "en": "Roots stir in the great hall. Spring Boot has woken up!"
+    },
+    "moves": [
+      {
+        "name": {
+          "pt": "Integrar plataformas",
+          "en": "Integrate platforms"
+        },
+        "log": {
+          "pt": "Rodrigo integrou plataformas com APIs REST e mensageria. Em cheio!",
+          "en": "Rodrigo integrated platforms with REST APIs and messaging. Direct hit!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Criar microsserviços",
+          "en": "Build microservices"
+        },
+        "log": {
+          "pt": "Rodrigo criou microsserviços com Java e PHP. Ataque múltiplo!",
+          "en": "Rodrigo built microservices with Java and PHP. Multi-attack!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Dados em tempo real",
+          "en": "Real-time data"
+        },
+        "log": {
+          "pt": "Rodrigo processou dados em tempo real. Golpe crítico!",
+          "en": "Rodrigo processed data in real time. Critical hit!"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "pt": "Spring Boot lançou um stack trace de 200 linhas!",
+        "en": "Spring Boot threw a 200-line stack trace!"
+      },
+      {
+        "pt": "Spring Boot escondeu um bean no contexto!",
+        "en": "Spring Boot hid a bean in the context!"
+      }
+    ]
+  },
+  "ufba": {
+    "skill": "rest",
+    "title": {
+      "pt": "Polvo dos Endpoints",
+      "en": "Endpoint Kraken"
+    },
+    "intro": {
+      "pt": "Seis conectores brilham no escuro. APIs REST à espreita!",
+      "en": "Six connectors glow in the dark. REST APIs are lurking!"
+    },
+    "moves": [
+      {
+        "name": {
+          "pt": "Expor endpoints",
+          "en": "Expose endpoints"
+        },
+        "log": {
+          "pt": "Rodrigo criou endpoints em Laravel com dados estruturados. Em cheio!",
+          "en": "Rodrigo created Laravel endpoints with structured data. Direct hit!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Agendar rotinas",
+          "en": "Schedule routines"
+        },
+        "log": {
+          "pt": "Rodrigo agendou a sincronização dos dados. Ataque contínuo!",
+          "en": "Rodrigo scheduled the data sync. Continuous attack!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Scraping de dados",
+          "en": "Scrape data"
+        },
+        "log": {
+          "pt": "Rodrigo coletou dados acadêmicos de fontes externas. Golpe crítico!",
+          "en": "Rodrigo collected academic data from external sources. Critical hit!"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "pt": "O polvo respondeu 200 OK com um erro dentro!",
+        "en": "The kraken answered 200 OK with an error inside!"
+      },
+      {
+        "pt": "O polvo disparou um 418: Sou um bule!",
+        "en": "The kraken fired a 418: I'm a teapot!"
+      }
+    ]
+  },
+  "aquarela": {
+    "skill": "nodejs",
+    "title": {
+      "pt": "Golem do Event Loop",
+      "en": "Event Loop Golem"
+    },
+    "intro": {
+      "pt": "Um anel de energia gira sem parar. Node.js bloqueia a praia!",
+      "en": "A ring of energy spins without end. Node.js blocks the beach!"
+    },
+    "moves": [
+      {
+        "name": {
+          "pt": "Disparar eventos",
+          "en": "Fire events"
+        },
+        "log": {
+          "pt": "Rodrigo ligou os serviços por eventos. O golem perdeu o ritmo!",
+          "en": "Rodrigo connected the services through events. The golem lost its rhythm!"
+        }
+      },
+      {
+        "name": {
+          "pt": "API com NestJS",
+          "en": "NestJS API"
+        },
+        "log": {
+          "pt": "Rodrigo criou APIs REST com NestJS para o Next.js. Em cheio!",
+          "en": "Rodrigo built REST APIs with NestJS for Next.js. Direct hit!"
+        }
+      },
+      {
+        "name": {
+          "pt": "App em React Native",
+          "en": "React Native app"
+        },
+        "log": {
+          "pt": "Rodrigo levou o app para iOS e Android. Golpe crítico!",
+          "en": "Rodrigo took the app to iOS and Android. Critical hit!"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "pt": "Node.js arremessou a pasta node_modules! Pesou.",
+        "en": "Node.js threw the node_modules folder! That was heavy."
+      },
+      {
+        "pt": "Node.js soltou uma Promise sem catch!",
+        "en": "Node.js let loose a Promise with no catch!"
+      }
+    ]
+  },
+  "smartwork": {
+    "skill": "python",
+    "title": {
+      "pt": "Serpente Anciã",
+      "en": "Elder Serpent"
+    },
+    "intro": {
+      "pt": "Entre as luzes de neon, Python se desenrola. É o último boss!",
+      "en": "Among the neon lights, Python uncoils. This is the final boss!"
+    },
+    "moves": [
+      {
+        "name": {
+          "pt": "Conferir documentos",
+          "en": "Check documents"
+        },
+        "log": {
+          "pt": "Rodrigo automatizou a conferência de documentos. Em cheio!",
+          "en": "Rodrigo automated document checking. Direct hit!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Agendar com Celery",
+          "en": "Schedule with Celery"
+        },
+        "log": {
+          "pt": "Rodrigo agendou tarefas com Celery Beat. Ataque periódico!",
+          "en": "Rodrigo scheduled tasks with Celery Beat. Periodic attack!"
+        }
+      },
+      {
+        "name": {
+          "pt": "Unir com Laravel",
+          "en": "Join with Laravel"
+        },
+        "log": {
+          "pt": "Rodrigo integrou o backend em Laravel aos serviços assíncronos. Golpe final!",
+          "en": "Rodrigo integrated the Laravel backend with the asynchronous services. Final blow!"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "pt": "Python misturou tabs com espaços!",
+        "en": "Python mixed tabs with spaces!"
+      },
+      {
+        "pt": "Python perguntou: em qual ambiente virtual você está?",
+        "en": "Python asked: which virtual environment are you in?"
+      }
+    ]
+  }
+}

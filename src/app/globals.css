@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Cores: roxos sobre fundo quase preto (escuro) e os mesmos tons sobre lilás (claro).
+   Para mudar um tema, altere só estas variáveis. */
+:root {
+  color-scheme: light;
+  --bg: #f8f3ff;
+  --surface: #ffffff;
+  --ink: #110720;
+  --muted: #59168b;
+  --line: #d9b3ff; /* linhas de destaque */
+  --line-soft: #e6d5fb; /* divisórias */
+  --signal: #7f22fe;
+  --on-signal: #ffffff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #110720;
+  --surface: #210a3a;
+  --ink: #ffffff;
+  --muted: #d9b3ff;
+  --line: #8200da;
+  --line-soft: #3a1560;
+  --signal: #c07eff;
+  --on-signal: #110720;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --shadow-glow: 0 10px 36px -14px var(--signal);
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility display {
+  font-stretch: 125%;
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--signal) 65%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration-color: var(--signal);
+  }
+}
+
+/* Retorno tátil comum a tudo que é clicável. */
+@utility press {
+  transition: scale 150ms var(--ease-out-soft);
+  &:active {
+    scale: 0.97;
+  }
+}
+
+@utility btn {
+  display: inline-block;
+  background: var(--signal);
+  color: var(--on-signal);
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: scale 150ms var(--ease-out-soft);
+  &:hover {
+    box-shadow: var(--shadow-glow);
+  }
+  &:active {
+    scale: 0.97;
+  }
+}
+
+/* Item apontado pela URL (/stack#laravel). O atributo vem do AssistantProvider:
+   o navegador não atualiza :target quando a navegação é feita pelo Next. */
+.anchor[data-target] {
+  box-shadow: -0.375rem 0 0 var(--bg), -0.625rem 0 0 var(--signal);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Modo RPG */
+.pixel-type {
+  font-size: 1.4rem;
+  line-height: 1.25;
+  /* A fonte só tem um peso; o negrito simulado borraria os pixels. */
+  font-synthesis: none;
+}
+.pixel-box {
+  background: #1b0f3a;
+  color: #fff;
+  /* Moldura de cantos cortados, feita de pixels. */
+  box-shadow:
+    0 -4px 0 #fff,
+    0 4px 0 #fff,
+    -4px 0 0 #fff,
+    4px 0 0 #fff,
+    0 0 0 4px #160b28,
+    0 -8px 0 #160b28,
+    0 8px 0 #160b28,
+    -8px 0 0 #160b28,
+    8px 0 0 #160b28;
+}
+@utility pixel-btn {
+  display: inline-block;
+  background: #c07eff;
+  color: #110720;
+  padding: 0.7rem 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow:
+    inset 0 -4px 0 #8200da,
+    0 0 0 3px #160b28;
+  &:hover {
+    background: #d9b3ff;
+  }
+  &:active {
+    translate: 0 3px;
+    box-shadow:
+      inset 0 0 0 #8200da,
+      0 0 0 3px #160b28;
+  }
+  &:focus-visible {
+    outline: 3px solid #ffe08a;
+    outline-offset: 4px;
+    border-radius: 0;
+  }
+}
+@utility pixel-btn-ghost {
+  background: #35206a;
+  color: #fff;
+  box-shadow:
+    inset 0 -4px 0 #21124a,
+    0 0 0 3px #160b28;
+  &:hover {
+    background: #4a2e8f;
+  }
+}
+.sea {
+  animation: sea 1.6s steps(1) infinite;
+}
+@keyframes sea {
+  50% {
+    opacity: 0;
+  }
+}
+.fx-lunge {
+  animation: lunge 480ms steps(6);
+}
+.fx-lunge-back {
+  animation: lunge 480ms steps(6);
+  --reach: -18%;
+}
+.fx-hurt {
+  animation: hurt 420ms steps(2) 260ms 2;
+}
+.fx-shot {
+  opacity: 0;
+  animation: shot 380ms steps(9);
+}
+.fx-damage {
+  animation: damage 900ms steps(8) 300ms both;
+}
+.fx-faint {
+  animation: faint 900ms steps(9) forwards;
+}
+.fx-blink {
+  animation: soft-blink 1s steps(2) infinite;
+}
+@keyframes lunge {
+  40% {
+    transform: translateX(var(--reach, 18%));
+  }
+}
+@keyframes hurt {
+  50% {
+    transform: translateX(4%);
+    filter: brightness(2.4);
+  }
+}
+@keyframes shot {
+  from {
+    opacity: 1;
+    left: 24%;
+  }
+  to {
+    opacity: 1;
+    left: 66%;
+  }
+}
+@keyframes damage {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px);
+  }
+}
+@keyframes faint {
+  to {
+    opacity: 0;
+    transform: translateY(30%) scale(0.7);
+  }
+}
+@keyframes soft-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  animation: fade-in 160ms ease-out;
+}
+
+/* Troca de página (React <ViewTransition>). O cabeçalho fica parado. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 10;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-old(.page-exit) {
+  animation: page-out 140ms ease-in both;
+}
+::view-transition-new(.page-enter) {
+  animation: page-in 320ms var(--ease-out-soft) 90ms both;
+}
+::view-transition-group(.morph) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

@@ -1,0 +1,340 @@
+[
+  {
+    "id": "aquarela",
+    "role": {
+      "pt": "Desenvolvedor full stack",
+      "en": "Full stack developer"
+    },
+    "company": "Aquarela Serviços e Tecnologia",
+    "shortName": "Aquarela",
+    "start": "2025-08",
+    "end": "2026",
+    "skills": [
+      "nodejs",
+      "nextjs",
+      "nestjs",
+      "react-native",
+      "python",
+      "rest",
+      "microservices",
+      "events"
+    ],
+    "topics": [
+      "backend",
+      "frontend",
+      "mobile",
+      "architecture",
+      "integration",
+      "automation"
+    ],
+    "highlights": [
+      {
+        "pt": "Aplicações web com Node.js, Next.js e NestJS.",
+        "en": "Web applications with Node.js, Next.js and NestJS."
+      },
+      {
+        "pt": "Aplicativos mobile com React Native para iOS e Android.",
+        "en": "Mobile apps with React Native for iOS and Android."
+      },
+      {
+        "pt": "Arquitetura orientada a eventos com Node.js, para comunicação assíncrona entre os serviços da plataforma.",
+        "en": "Event-driven architecture with Node.js, for asynchronous communication between the platform's services."
+      },
+      {
+        "pt": "Scripts e serviços em Python que geram relatórios automaticamente.",
+        "en": "Python scripts and services that generate reports automatically."
+      },
+      {
+        "pt": "Integração de múltiplos microsserviços feitos com NestJS e Node.js.",
+        "en": "Integration of multiple microservices built with NestJS and Node.js."
+      },
+      {
+        "pt": "APIs REST com NestJS entre o front-end em Next.js e os demais serviços.",
+        "en": "REST APIs with NestJS between the Next.js front end and the other services."
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "smartwork",
+    "role": {
+      "pt": "Desenvolvedor full stack",
+      "en": "Full stack developer"
+    },
+    "company": "SmartWork",
+    "shortName": "SmartWork",
+    "start": "2025-12",
+    "end": null,
+    "skills": [
+      "laravel",
+      "php",
+      "python",
+      "celery",
+      "react",
+      "rest"
+    ],
+    "topics": [
+      "backend",
+      "frontend",
+      "automation",
+      "integration",
+      "architecture"
+    ],
+    "highlights": [
+      {
+        "pt": "Soluções de automação e conferência inteligente de documentos.",
+        "en": "Automation and intelligent document checking solutions."
+      },
+      {
+        "pt": "Endpoints REST em Laravel para integrar dados entre os módulos do sistema.",
+        "en": "REST endpoints in Laravel to integrate data between system modules."
+      },
+      {
+        "pt": "Rotinas assíncronas com Celery Beat para agendar e executar tarefas periódicas.",
+        "en": "Asynchronous routines with Celery Beat to schedule and run periodic tasks."
+      },
+      {
+        "pt": "Interfaces em React para acompanhar os processos.",
+        "en": "React interfaces for users to follow each process."
+      },
+      {
+        "pt": "Integração do backend em Laravel com os serviços assíncronos, definida junto com a equipe.",
+        "en": "Integration of the Laravel backend with the asynchronous services, designed together with the team."
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "ufba",
+    "role": {
+      "pt": "Contribuidor backend (open source)",
+      "en": "Backend contributor (open source)"
+    },
+    "company": "Universidade Federal da Bahia (UFBA)",
+    "shortName": "UFBA",
+    "start": "2025-04",
+    "end": "2025-07",
+    "skills": [
+      "laravel",
+      "php",
+      "rest"
+    ],
+    "topics": [
+      "backend",
+      "open-source",
+      "public-sector",
+      "automation",
+      "scraping",
+      "performance",
+      "architecture"
+    ],
+    "highlights": [
+      {
+        "pt": "Backend do PGCOMP Dashboard, que apresenta dados acadêmicos de forma visual.",
+        "en": "Backend of PGCOMP Dashboard, which presents academic data visually."
+      },
+      {
+        "pt": "Endpoints REST em Laravel para expor as informações de forma estruturada.",
+        "en": "REST endpoints in Laravel that expose the information in a structured way."
+      },
+      {
+        "pt": "Rotinas agendadas para sincronizar e atualizar os dados.",
+        "en": "Scheduled routines that sync and update the data."
+      },
+      {
+        "pt": "Scraping de dados acadêmicos em fontes externas não estruturadas.",
+        "en": "Scraping of academic data from unstructured external sources."
+      },
+      {
+        "pt": "Organização da arquitetura e otimização de performance do backend, em equipe.",
+        "en": "Architecture organization and backend performance tuning, as a team."
+      }
+    ],
+    "aliases": [
+      "PGCOMP"
+    ]
+  },
+  {
+    "id": "justica-federal",
+    "role": {
+      "pt": "Residente em Engenharia de Software e Sistemas",
+      "en": "Software and Systems Engineering resident"
+    },
+    "company": "Seção Judiciária da Bahia, TRF1, Justiça Federal",
+    "shortName": "Justiça Federal",
+    "start": "2024-08",
+    "end": "2025-08",
+    "skills": [
+      "rest",
+      "microservices",
+      "events",
+      "spring-boot",
+      "laravel",
+      "php",
+      "angular",
+      "docker"
+    ],
+    "topics": [
+      "backend",
+      "frontend",
+      "public-sector",
+      "integration",
+      "architecture",
+      "business-rules",
+      "realtime"
+    ],
+    "highlights": [
+      {
+        "pt": "Integrações entre plataformas por APIs REST e mensageria.",
+        "en": "Integrations between platforms through REST APIs and messaging."
+      },
+      {
+        "pt": "Microsserviços com Java (Spring Boot) e PHP (Laravel).",
+        "en": "Microservices with Java (Spring Boot) and PHP (Laravel)."
+      },
+      {
+        "pt": "Levantamento de requisitos e colaboração com clientes, em entregas contínuas com metodologias ágeis.",
+        "en": "Requirements gathering and collaboration with clients, in continuous deliveries with agile methods."
+      },
+      {
+        "pt": "Interfaces responsivas com Angular.",
+        "en": "Responsive interfaces with Angular."
+      },
+      {
+        "pt": "Processamento e streaming de dados em tempo real para serviços distribuídos.",
+        "en": "Real-time data processing and streaming for distributed services."
+      },
+      {
+        "pt": "Containerização de aplicações para replicar ambientes de desenvolvimento e produção.",
+        "en": "Containerized applications to replicate development and production environments."
+      }
+    ],
+    "aliases": [
+      "TRF1",
+      "Seção Judiciária",
+      "tribunal",
+      "Federal Court"
+    ]
+  },
+  {
+    "id": "tech-system",
+    "role": {
+      "pt": "Desenvolvedor full stack",
+      "en": "Full stack developer"
+    },
+    "company": "Tech System Sistemas e Consultoria",
+    "shortName": "Tech System",
+    "start": "2023-09",
+    "end": "2025-08",
+    "skills": [
+      "php",
+      "adianti",
+      "scrum"
+    ],
+    "topics": [
+      "backend",
+      "database",
+      "code-review"
+    ],
+    "highlights": [
+      {
+        "pt": "Aplicativos web com PHP e Adianti Framework.",
+        "en": "Web applications with PHP and Adianti Framework."
+      },
+      {
+        "pt": "Criação e manutenção de estruturas de banco de dados.",
+        "en": "Creation and maintenance of database structures."
+      },
+      {
+        "pt": "Revisão de código dos colaboradores, conforme os padrões da equipe.",
+        "en": "Code review for teammates, against the team's standards."
+      },
+      {
+        "pt": "Gestão de projetos com Scrum.",
+        "en": "Project management with Scrum."
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "flash-entregas",
+    "role": {
+      "pt": "Desenvolvedor full stack",
+      "en": "Full stack developer"
+    },
+    "company": "Flash Entregas",
+    "shortName": "Flash Entregas",
+    "start": "2022-04",
+    "end": "2023-04",
+    "skills": [
+      "laravel",
+      "php",
+      "codeigniter",
+      "flutter",
+      "jquery",
+      "mysql"
+    ],
+    "topics": [
+      "backend",
+      "frontend",
+      "mobile",
+      "database"
+    ],
+    "highlights": [
+      {
+        "pt": "Aplicativos web e mobile com Laravel e CodeIgniter.",
+        "en": "Web and mobile applications with Laravel and CodeIgniter."
+      },
+      {
+        "pt": "Interfaces dos aplicativos mobile com Flutter.",
+        "en": "Mobile app interfaces with Flutter."
+      },
+      {
+        "pt": "Interações das telas web com jQuery.",
+        "en": "Web screen interactions with jQuery."
+      },
+      {
+        "pt": "Bancos de dados em MySQL para as operações da empresa.",
+        "en": "MySQL databases for the company's operations."
+      }
+    ],
+    "aliases": [
+      "Flash"
+    ]
+  },
+  {
+    "id": "green-servicos",
+    "role": {
+      "pt": "Desenvolvedor front-end",
+      "en": "Front-end developer"
+    },
+    "company": "Green Serviços, Denounce",
+    "shortName": "Green Serviços",
+    "start": "2021-03",
+    "end": "2022-04",
+    "skills": [
+      "react"
+    ],
+    "topics": [
+      "frontend",
+      "performance"
+    ],
+    "highlights": [
+      {
+        "pt": "Novas páginas com React.",
+        "en": "New pages with React."
+      },
+      {
+        "pt": "Otimização de homepages e landing pages para melhorar desempenho e conversão.",
+        "en": "Optimization of homepages and landing pages to improve performance and conversion."
+      },
+      {
+        "pt": "Novas funcionalidades nos produtos da empresa.",
+        "en": "New features for the company's products."
+      }
+    ],
+    "aliases": [
+      "Denounce"
+    ]
+  }
+]

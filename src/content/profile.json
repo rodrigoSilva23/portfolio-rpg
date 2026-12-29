@@ -1,0 +1,26 @@
+{
+  "name": "Rodrigo dos Santos Silva",
+  "role": {
+    "pt": "Desenvolvedor full stack",
+    "en": "Full stack developer"
+  },
+  "city": "Salvador, Bahia",
+  "siteUrl": "https://www.rodrigosilvadev23.com.br",
+  "email": "rodrigosilva.dev23@gmail.com",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "handle": "rodrigo-santos-silva-dev",
+      "url": "https://www.linkedin.com/in/rodrigo-santos-silva-dev/"
+    },
+    {
+      "label": "GitHub",
+      "handle": "rodrigoSilva23",
+      "url": "https://github.com/rodrigoSilva23"
+    }
+  ],
+  "summary": {
+    "pt": "Desenvolvo aplicações web e mobile e integro sistemas por APIs REST, microsserviços e arquitetura distribuída, no setor público e no privado.",
+    "en": "I build web and mobile applications and connect systems through REST APIs, microservices and distributed architecture, in the public and private sectors."
+  }
+}

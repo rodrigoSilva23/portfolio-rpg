@@ -1,0 +1,58 @@
+[
+  {
+    "jobId": "green-servicos",
+    "via": null,
+    "text": {
+      "pt": "Comecei no front-end, criando páginas em React e deixando landing pages mais rápidas.",
+      "en": "I started in front end, building React pages and making landing pages faster."
+    }
+  },
+  {
+    "jobId": "flash-entregas",
+    "via": null,
+    "text": {
+      "pt": "Aqui passei a cuidar do sistema inteiro: Laravel no backend, Flutter no mobile e MySQL nos dados.",
+      "en": "Here I took on the whole system: Laravel on the backend, Flutter on mobile and MySQL for data."
+    }
+  },
+  {
+    "jobId": "tech-system",
+    "via": "php",
+    "text": {
+      "pt": "Além de programar em PHP, revisei o código dos colegas e gerenciei projetos com Scrum.",
+      "en": "Besides coding in PHP, I reviewed teammates' code and managed projects with Scrum."
+    }
+  },
+  {
+    "jobId": "justica-federal",
+    "via": "php",
+    "text": {
+      "pt": "Na residência em Engenharia de Software, conectei plataformas do setor público com microsserviços e mensageria.",
+      "en": "In a Software Engineering residency, I connected public sector platforms with microservices and messaging."
+    }
+  },
+  {
+    "jobId": "ufba",
+    "via": "laravel",
+    "text": {
+      "pt": "Contribuí com open source: reuni dados acadêmicos espalhados em fontes externas para um dashboard.",
+      "en": "I contributed to open source, gathering academic data from scattered external sources into a dashboard."
+    }
+  },
+  {
+    "jobId": "aquarela",
+    "via": "rest",
+    "text": {
+      "pt": "Trabalhei com arquitetura orientada a eventos, da API em NestJS ao aplicativo em React Native.",
+      "en": "I worked with event-driven architecture, from the NestJS API to the React Native app."
+    }
+  },
+  {
+    "jobId": "smartwork",
+    "via": "python",
+    "text": {
+      "pt": "Hoje automatizo a conferência de documentos, unindo Laravel, Python e React.",
+      "en": "Today I automate document checking, bringing Laravel, Python and React together."
+    }
+  }
+]

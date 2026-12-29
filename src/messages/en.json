@@ -1,0 +1,117 @@
+{
+  "Meta": {
+    "title": "Rodrigo dos Santos Silva, full stack developer",
+    "description": "Portfolio of Rodrigo dos Santos Silva as an RPG: every job is a region and every technology is a boss."
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Journey",
+    "projects": "Projects",
+    "stack": "Stack",
+    "experience": "Experience",
+    "contact": "Contact",
+    "skip": "Skip to content",
+    "themeLight": "Use light theme",
+    "themeDark": "Use dark theme",
+    "language": "Ver em português",
+    "breadcrumb": "You are here"
+  },
+  "Journey": {
+    "tagline": "RPG portfolio",
+    "subtitle": "A full stack developer on an adventure from 2021 to today",
+    "start": "Start journey",
+    "resume": "Continue journey",
+    "cv": "See résumé",
+    "goTo": "Go to {name}",
+    "previousRegion": "Previous region",
+    "map": "Journey map",
+    "region": "Region {number}: {name}",
+    "cleared": "Cleared",
+    "locked": "Locked",
+    "blocked": "Clear the previous region to open this path.",
+    "boss": "Boss: {boss}",
+    "fight": "Fight {boss}",
+    "skip": "Skip battle",
+    "close": "Close",
+    "next": "Continue",
+    "choose": "What will Rodrigo do?",
+    "hero": "Rodrigo",
+    "defeated": "Victory over {boss}!",
+    "joined": "Now on the team: {boss}",
+    "back": "Back to the map",
+    "experience": "See the full experience",
+    "reset": "Start over",
+    "health": "{name} health",
+    "battle": "Battle against {boss}",
+    "hint": "Beat the boss with the work done in this job.",
+    "team": "Team: {count} of {total}",
+    "castle": "Next quest",
+    "end": "The end of this journey",
+    "endText": "Seven regions, seven bosses and a full team. The next quest could be at your company.",
+    "contact": "Get in touch",
+    "summary": "Career summary",
+    "carried": "Travel ally: {skill}"
+  },
+  "Ask": {
+    "open": "Ask about projects or experience",
+    "openShort": "Ask",
+    "title": "What are you looking for?",
+    "placeholder": "E.g. projects with databases and backend",
+    "close": "Close",
+    "empty": "Try one of these questions:",
+    "suggestions": [
+      "Projects with databases and backend",
+      "What is your experience with business rules?",
+      "Where did you use Python?",
+      "How do I get in touch?"
+    ],
+    "found": "{count, plural, one {# job involves} other {# jobs involve}} {terms}.",
+    "section": "That is in {section}.",
+    "none": "I couldn't find that in the portfolio. Try a technology, a company or a topic, such as “Laravel” or “mobile”.",
+    "project": "Project",
+    "job": "Experience",
+    "skill": "Technology",
+    "page": "Page",
+    "results": "Results",
+    "education": "Education"
+  },
+  "Projects": {
+    "title": "Projects and architecture",
+    "intro": "Five systems I worked on, with the parts that make them up and the technologies I used.",
+    "flow": "How the parts connect",
+    "did": "What I did",
+    "tech": "Technologies",
+    "related": "Connected projects",
+    "shared": "In common: {skills}",
+    "all": "All projects"
+  },
+  "Stack": {
+    "title": "Stack and skills",
+    "intro": "Each technology points to the jobs where I used it.",
+    "backend": "Backend",
+    "frontend": "Front end",
+    "mobile": "Mobile",
+    "infra": "Data and infrastructure",
+    "architecture": "Architecture and process"
+  },
+  "Experience": {
+    "title": "Experience and background",
+    "intro": "From React landing pages in 2021 to microservice platforms.",
+    "education": "Education",
+    "seeProject": "See the {title} project",
+    "to": "to",
+    "now": "to present"
+  },
+  "Contact": {
+    "title": "Let's talk",
+    "intro": "Email is the best way to reach me about jobs, projects or open source.",
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "copyFailed": "Couldn't copy. Select the address above."
+  },
+  "NotFound": {
+    "title": "This path isn't on the map",
+    "body": "The address may have changed. Go back to the journey and pick another way.",
+    "back": "Back to the journey"
+  }
+}

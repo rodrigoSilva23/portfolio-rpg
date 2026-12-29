@@ -1,0 +1,29 @@
+[
+  {
+    "title": {
+      "pt": "Tópicos em Sistemas de Informação e Web (aluno especial, mestrado)",
+      "en": "Topics in Information Systems and Web (special student, master's level)"
+    },
+    "school": "Universidade Federal da Bahia (UFBA)",
+    "start": "2025-04",
+    "end": "2025-07"
+  },
+  {
+    "title": {
+      "pt": "Especialização em Engenharia de Software e Sistemas",
+      "en": "Postgraduate specialization in Software and Systems Engineering"
+    },
+    "school": "Universidade Federal da Bahia (UFBA)",
+    "start": "2024-08",
+    "end": "2025-07"
+  },
+  {
+    "title": {
+      "pt": "Análise e Desenvolvimento de Sistemas",
+      "en": "Systems Analysis and Development"
+    },
+    "school": "Universidade Estácio de Sá",
+    "start": "2020",
+    "end": "2022-09"
+  }
+]

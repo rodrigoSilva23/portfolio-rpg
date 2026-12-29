@@ -1,0 +1,43 @@
+# Portfólio Neural OS
+
+Portfólio de Rodrigo dos Santos Silva em forma de RPG: cada trabalho é uma região do mapa e cada tecnologia, um boss. O currículo tradicional continua a um clique.
+
+## Rodar
+
+Requer Node.js 20.9 ou mais recente.
+
+```bash
+npm install
+npm run dev
+```
+
+Abra http://localhost:3000. Para a versão de produção: `npm run build` e `npm start`.
+
+## Editar o conteúdo
+
+Tudo fica em `src/content`, com textos em `pt` e `en`:
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `profile.json` | Nome, cargo, resumo, e-mail, links e endereço do site |
+| `projects.json` | Projetos. `jobId` liga o projeto a uma experiência; `links` aceita `{ "label", "url" }` |
+| `jobs.json` | Experiências. `skills` são as tecnologias usadas; `topics` e `aliases` alimentam o assistente |
+| `skills.json` | Tecnologias, com `aliases` (outros nomes reconhecidos pelo assistente) |
+| `topics.json` | Temas que o assistente entende, como "banco de dados" |
+| `education.json` | Formação |
+| `story.json` | Resumo de cada trabalho em primeira pessoa. `via` é a tecnologia trazida do trabalho anterior |
+| `bosses.json` | Boss de cada região: falas, golpes (o que foi feito no trabalho) e respostas |
+
+Os textos da interface ficam em `src/messages/pt.json` e `en.json`. As cores dos temas são variáveis no início de `src/app/globals.css`.
+
+## Como funciona
+
+- `src/components/game`: a jornada. `journey.tsx` é o mapa e `battle.tsx`, a batalha por turnos.
+- `src/game`: personagens em pixel art (`hero.ts`, `bosses.ts`), geografia (`map.ts`) e progresso salvo no navegador.
+- `scripts/draw-journey.mjs`: gera o mapa, os cenários e a prévia de links. Rode `npm run art` depois de mudar o desenho (Node 24).
+- `src/lib/assistant.ts`: interpreta as perguntas (Ctrl+K) no navegador, sem API e sem custo.
+- `src/i18n`: rotas em português (`/projetos`) e inglês (`/en/projects`), com next-intl.
+
+## Publicar
+
+Na Vercel, importe o repositório e publique; não há variáveis de ambiente. Se o domínio mudar, atualize `siteUrl` em `profile.json`, usado no sitemap e nas prévias de links.
