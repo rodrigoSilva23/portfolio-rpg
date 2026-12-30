@@ -8,7 +8,7 @@ import { useLayoutEffect } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { preferredTheme, toggleTheme } from "@/lib/theme";
 import { homeUrl, sectionPath, sections, sectionUrl } from "@/lib/routes";
-import { useOpenAssistant } from "./assistant-provider";
+import { useOpenModal } from "./assistant-provider";
 
 type NavItemProps = {
   href: string;
@@ -41,10 +41,11 @@ function NavItem({ href, active, children }: NavItemProps) {
 export function Header() {
   const t = useTranslations("Nav");
   const ask = useTranslations("Ask");
+  const recruiter = useTranslations("Recruiter");
   const locale = useLocale();
   const pathname = usePathname();
   const params = useParams();
-  const openPalette = useOpenAssistant();
+  const openModal = useOpenModal();
   const isHome = pathname === "/";
 
   // Trocar de idioma recria o <html>, que perde o tema aplicado pelo script do layout.
@@ -70,11 +71,16 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="flex w-full items-center justify-between gap-5 lg:w-auto">
-          <button type="button" onClick={openPalette} className="press py-2 hover:text-signal">
-            {ask("openShort")}
-          </button>
-          <div className="-mr-2 flex items-center gap-2">
+        <div className="flex w-full items-center justify-between gap-1 sm:gap-5 lg:w-auto">
+          <div className="flex items-center gap-3 sm:gap-5">
+            <button type="button" onClick={() => openModal("recruiter")} className="press py-2 text-signal hover:text-ink">
+              {recruiter("open")}
+            </button>
+            <button type="button" onClick={() => openModal("assistant")} className="press py-2 hover:text-signal">
+              {ask("openShort")}
+            </button>
+          </div>
+          <div className="-mr-2 flex items-center sm:gap-2">
             <Link
               // @ts-expect-error -- pathname e params sempre combinam: vêm da rota atual.
               href={{ pathname, params }}

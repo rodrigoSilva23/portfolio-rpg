@@ -2,7 +2,7 @@
 import { CASTLE_SITE, DENSITY, siteOf } from "./map";
 import { hash, INK, LOOP, looped, type Draw, type Pixels, type Ramp } from "./pixels";
 
-type Actor = { key: string; width: number; height: number; x: number; y: number; fps: number; draw: Draw };
+type Actor = { key: string; width: number; height: number; x: number; y: number; fps: number; draw: Draw; /** Brilha por cima da noite. */ glow?: boolean };
 const TAU = Math.PI * 2;
 const turn = (frame: number) => (frame % LOOP) / LOOP;
 
@@ -41,7 +41,7 @@ const bolt: Draw = looped((p, frame) => {
 });
 
 /** Moto de entregas ligada, esperando o próximo pedido. */
-const scooter: Draw = looped((p, frame) => {
+export const scooter: Draw = looped((p, frame) => {
   const [mx, ground] = [24, 23];
   const my = ground - (frame % 4 < 2 ? 0 : 1);
   for (let i = 0; i < 3; i++) {
@@ -174,18 +174,24 @@ export const actors: Actor[] = [
   { key: "village-smoke", width: 48, height: 48, ...site(0, 1, -90), fps: 8, draw: smoke([[8, 44, 0.9]], ["#ffffffd0", "#ffffffa8", "#f0ecff70", "#f0ecff38"]) },
   { key: "factory-smoke", width: 72, height: 64, ...site(2, 10, -114), fps: 9, draw: smoke([[22, 61, 1.3], [9, 49, 1.3]], ["#d9d2eef0", "#c9c2ddc8", "#b5aecb90", "#a9a2c450"]) },
   { key: "cog", width: 27, height: 27, ...site(2, -25, -49), fps: 10, draw: cog },
-  { key: "bolt", width: 26, height: 28, ...site(1, -12, -60), fps: 8, draw: bolt },
+  { key: "bolt", width: 26, height: 28, ...site(1, -12, -60), fps: 8, draw: bolt, glow: true },
   { key: "scooter", width: 42, height: 32, ...site(1, 26, -20), fps: 10, draw: scooter },
   { key: "clock", width: 15, height: 15, ...site(4, -7, -55), fps: 4, draw: clock },
-  { key: "beam", width: 201, height: 68, ...site(5, -100, -92), fps: 9, draw: beam },
-  { key: "neon", width: 70, height: 88, ...site(6, -32, -86), fps: 5, draw: neon },
-  { key: "crystal", width: 49, height: 54, ...site(7, -24, -69), fps: 9, draw: crystal },
-  { key: "gate", width: 41, height: 41, ...keep(-20, -28), fps: 6, draw: gate },
+  { key: "beam", width: 201, height: 68, ...site(5, -100, -92), fps: 9, draw: beam, glow: true },
+  { key: "neon", width: 70, height: 88, ...site(6, -32, -86), fps: 5, draw: neon, glow: true },
+  { key: "crystal", width: 49, height: 54, ...site(7, -24, -69), fps: 9, draw: crystal, glow: true },
+  { key: "gate", width: 41, height: 41, ...keep(-20, -28), fps: 6, draw: gate, glow: true },
   { key: "flag-university", ...flag, ...site(4, 0, -92), draw: pennant("#ff6b6b", "#c83c50", 0) },
   { key: "flag-keep", ...flag, ...keep(0, -116), draw: pennant("#ffd44a", "#e09a34", 1) },
   { key: "flag-west", ...flag, ...keep(-42, -90), draw: pennant("#ffd44a", "#e09a34", 2) },
   { key: "flag-east", ...flag, ...keep(43, -90), draw: pennant("#ffd44a", "#e09a34", 3) },
-  { key: "fireflies", width: 150, height: 90, x: 580, y: 280, fps: 6, draw: fireflies },
+  { key: "fireflies", width: 150, height: 90, x: 580, y: 280, fps: 6, draw: fireflies, glow: true },
+];
+/** Só de noite. */
+export const nightActors: Actor[] = [
+  { key: "fireflies-green", width: 150, height: 90, x: 50, y: 300, fps: 6, draw: fireflies },
+  { key: "fireflies-blue", width: 150, height: 90, x: 330, y: 290, fps: 6, draw: fireflies },
+  { key: "fireflies-pines", width: 150, height: 90, x: 520, y: 70, fps: 6, draw: fireflies },
 ];
 
 const gulls: Draw = looped((p, frame) =>
@@ -202,14 +208,17 @@ const gulls: Draw = looped((p, frame) =>
   }),
 );
 
-const boat: Draw = looped((p, frame) => {
-  const y = 24 + Math.round(Math.sin(turn(frame) * 2 * TAU) * 0.8);
+/** `x` é o meio do casco e `y`, a linha d'água. */
+export const paintBoat = (p: Pixels, x: number, y: number) => {
   p.part(INK, (q) => {
-    q.rect("#6b4030", 15, y - 20, 1, 18);
-    q.poly(["#c6bcd8", "#f4eef8", "#ffffff"], [[17, y - 20], [27, y - 5], [17, y - 5]]);
-    q.poly(["#8200da", "#c07eff"], [[13, y - 16], [13, y - 5], [6, y - 5]]);
-    q.poly(["#6b4030", "#a5744f", "#dca86e"], [[4, y - 2], [28, y - 2], [24, y + 4], [8, y + 4]]);
+    q.rect("#6b4030", x - 1, y - 20, 1, 18);
+    q.poly(["#c6bcd8", "#f4eef8", "#ffffff"], [[x + 1, y - 20], [x + 11, y - 5], [x + 1, y - 5]]);
+    q.poly(["#8200da", "#c07eff"], [[x - 3, y - 16], [x - 3, y - 5], [x - 10, y - 5]]);
+    q.poly(["#6b4030", "#a5744f", "#dca86e"], [[x - 12, y - 2], [x + 12, y - 2], [x + 8, y + 4], [x - 8, y + 4]]);
   });
+};
+const sailing: Draw = looped((p, frame) => {
+  paintBoat(p, 16, 24 + Math.round(Math.sin(turn(frame) * 2 * TAU) * 0.8));
   for (let i = 0; i < 4; i++) p.rect(i % 2 ? "#b8d0ff" : "#ffffff", 1 + i * 8 - (frame % 6 > 2 ? 1 : 0), 28, 5);
 });
 
@@ -224,9 +233,10 @@ const cloud = (seed: number): Draw => (p: Pixels) => {
 };
 
 type Traveler = Omit<Actor, "x"> & { /** Segundos para cruzar o mapa. */ time: number; delay: number };
+/** O barco fica à parte porque dá para tocar nele. */
+export const boat: Traveler = { key: "boat", width: 32, height: 31, y: 384, fps: 8, draw: sailing, time: 80, delay: -22 };
 /** Cruzam o mapa da esquerda para a direita, sem fim. */
 export const travelers: Traveler[] = [
-  { key: "boat", width: 32, height: 31, y: 384, fps: 8, draw: boat, time: 80, delay: -22 },
   { key: "cloud-high", width: 88, height: 72, y: 96, fps: 0, draw: cloud(3), time: 120, delay: -34 },
   { key: "cloud-low", width: 88, height: 72, y: 250, fps: 0, draw: cloud(11), time: 150, delay: -112 },
   { key: "gulls", width: 40, height: 20, y: 236, fps: 12, draw: gulls, time: 34, delay: -6 },

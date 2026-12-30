@@ -9,11 +9,12 @@ const shell: Ramp = ["#a08058", "#d8bc88", "#f6e6bc", "#fffbe8"];
 const edge = "#2c0814";
 
 /** Faísca, filhote do dragão ferreiro, voando para a direita. */
-export function drawDragon(p: Pixels, frame: number, pose: "fly" | "fire") {
+export function drawDragon(p: Pixels, frame: number, pose: "fly" | "fire" | "sleep") {
   const turn = (frame / 36) * Math.PI * 2;
   const fire = pose === "fire";
   const y = Math.round(Math.sin(turn * 3) * 1.5);
-  const flap = Math.sin(turn * 6) * 8;
+  const asleep = pose === "sleep";
+  const flap = asleep ? -7 + Math.sin(turn * 2) : Math.sin(turn * 6) * 8;
   const lean = fire ? 2 : 0;
 
   const wing = (x: number, tones: Ramp) =>
@@ -52,7 +53,7 @@ export function drawDragon(p: Pixels, frame: number, pose: "fly" | "fire") {
       q.rect("#ffffff", 34 + lean, 20 + y, 1, 1);
     }
     q.rect("#3a0814", 36 + lean, 15 + y);
-    const blink = frame % 36 > 33;
+    const blink = asleep || frame % 36 > 33;
     if (blink) q.rect("#3a0814", 25 + lean, 13 + y, 5, 1);
     else {
       q.rect("#ffffff", 25 + lean, 9 + y, 5, 7);
@@ -63,6 +64,11 @@ export function drawDragon(p: Pixels, frame: number, pose: "fly" | "fire") {
   });
   wing(20, web);
   p.outline("#160b28");
+  if (!asleep) return;
+  const rise = Math.floor((frame % 18) / 3);
+  p.rect("#ffffff", 37, 8 - rise, 5, 1);
+  p.line("#ffffff", 41, 9 - rise, 37, 11 - rise);
+  p.rect("#ffffff", 37, 12 - rise, 5, 1);
 }
 
 /** O ovo treme, racha e o filhote nasce. */

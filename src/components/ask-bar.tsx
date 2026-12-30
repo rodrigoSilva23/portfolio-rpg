@@ -1,15 +1,15 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useOpenAssistant } from "./assistant-provider";
+import { useOpenModal } from "./assistant-provider";
 
 export function AskBar() {
   const t = useTranslations("Ask");
-  const openPalette = useOpenAssistant();
+  const openModal = useOpenModal();
   return (
     <button
       type="button"
-      onClick={openPalette}
+      onClick={() => openModal("assistant")}
       className="press panel label flex w-[calc(100%-8px)] items-center justify-between gap-4 px-4 py-3 text-left hover:[--frame:var(--signal)]"
     >
       <span>{t("open")}</span>

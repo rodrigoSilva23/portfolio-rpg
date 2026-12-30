@@ -315,6 +315,19 @@ const drawings = {
     p.disc(INKY, 16, 16, 2);
     p.rect("#ffffff", 14, 13, 2, 2);
   },
+  // Prêmio de quem acha todos os segredos do mapa
+  glasses: (p) => {
+    [9, 23].forEach((x) => {
+      p.ball(["#2c7a2c", "#57b83a", "#8fe04a", "#d8ff9a"], x, 16, 7.5, 7, undefined, 4);
+      p.poly(["#0c2418", "#123c28", "#1c5a38"], [[x - 5, 11], [x + 5, 11], [x + 5, 21], [x - 5, 21]]);
+    });
+    p.rect("#8fe04a", 15, 14, 3, 2);
+    // Um ">_" em cada lente
+    p.line("#8fe04a", 6, 13, 8, 15);
+    p.line("#8fe04a", 8, 15, 6, 17);
+    p.rect("#d8ff9a", 10, 18, 3, 1);
+    p.line("#ffffff", 21, 18, 26, 13);
+  },
 } satisfies Record<string, (p: Pixels) => void>;
 
 export type ItemId = keyof typeof drawings;

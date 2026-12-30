@@ -153,6 +153,15 @@ export function drawHero(p: Pixels, frame: number, pose: HeroPose, gear: readonl
     });
   });
 
+  if (has("glasses"))
+    [[-4, 7], [6, 6]].forEach(([dx, w], lens) => {
+      p.rect("#8fe04a30", hx + dx, hy - 2, w, 5);
+      p.rect("#8fe04a", hx + dx, hy - 3, w, 1);
+      p.rect("#57b83a", hx + dx, hy + 3, w, 1);
+      p.rect("#8fe04a", hx + dx - 1, hy - 2, 1, 5);
+      p.rect("#57b83a", hx + dx + w, hy - 2, 1, 5);
+      p.rect("#8fe04a", lens ? hx + 3 : hx - 9, hy - 1, lens ? 3 : 4, 1);
+    });
   if (has("crown"))
     p.part(edge, (q) => {
       q.poly(pythonBlue, [[hx - 9, hy - 6], [hx - 10, hy - 11], [hx - 5, hy - 9], [hx, hy - 13], [hx, hy - 6]]);

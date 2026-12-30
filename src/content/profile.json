@@ -19,6 +19,7 @@
       "url": "https://github.com/rodrigoSilva23"
     }
   ],
+  "mainSkills": ["generative-ai", "gemini", "ocr", "rag", "laravel", "php", "python", "nodejs", "nestjs", "react", "nextjs", "react-native", "docker", "mysql", "rest", "microservices", "events"],
   "summary": {
     "pt": "Crio soluções com IA generativa, da análise de documentos com OCR e Gemini à criação de chatbot com RAG, e desenvolvo aplicações web e mobile integradas por APIs REST e microsserviços, no setor público e no privado.",
     "en": "I build generative AI solutions, from document analysis with OCR and Gemini to building a RAG chatbot, along with web and mobile applications connected through REST APIs and microservices, in the public and private sectors."

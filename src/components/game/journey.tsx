@@ -6,12 +6,14 @@ import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DRAGON, drawDragon } from "@/game/dragon";
+import type { ItemId } from "@/game/items";
 import { drawHero, HERO } from "@/game/hero";
 import { COMPANION, drawCompanion } from "@/game/oracle";
 import { looped, type Draw } from "@/game/pixels";
 import { useProgress } from "@/game/progress";
 import { CASTLE, DENSITY, LAST_STOP, routeTo, START, stopAt, WORLD, type Point } from "@/game/map";
 import { gearFrom, regions } from "@/game/regions";
+import { drawHearts, HEARTS, secretIds, SLEEPY } from "@/game/secrets";
 import { getSkill, profile } from "@/lib/content";
 import { chapterFor } from "@/lib/story";
 import { sectionUrl } from "@/lib/routes";
@@ -21,9 +23,11 @@ import { Battle } from "./battle";
 import { focusHere } from "./focus";
 import { PixelCanvas } from "./pixel-canvas";
 import { Scenery } from "./scenery";
+import { GiantDragon, SecretBalloon, SecretList, SecretSpots, useEasterEggs } from "./secrets";
 
 const companion = looped(drawCompanion);
 const dragon = looped((p, frame) => drawDragon(p, frame, "fly"));
+const dozing = looped((p, frame) => drawDragon(p, frame, "sleep"));
 /** O dragão segue o protagonista com um pequeno atraso. */
 const LAG = { stiffness: 90, damping: 16 };
 
@@ -33,6 +37,7 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
 
 export function Journey() {
   const t = useTranslations("Journey");
+  const eggText = useTranslations("Secrets");
   const locale = useLocale();
   const reduced = useReducedMotion();
   const { cleared, clear, reset } = useProgress();
@@ -44,6 +49,11 @@ export function Journey() {
   const [walking, setWalking] = useState(false);
   const [bag, setBag] = useState(false);
   const [facing, setFacing] = useState(1);
+  const eggs = useEasterEggs(screen === "map");
+  const { found, discover, hush } = eggs;
+  const [pets, setPets] = useState(0);
+  const heroTaps = useRef(0);
+  const asleep = pets >= SLEEPY;
   const x = useMotionValue(START[0]);
   const y = useMotionValue(START[1]);
   const run = useRef(0);
@@ -80,7 +90,7 @@ export function Journey() {
   const springY = useSpring(heroY, LAG);
   const [petX, petY] = reduced ? [heroX, heroY] : [springX, springY];
 
-  const gear = useMemo(() => gearFrom(cleared), [cleared]);
+  const gear = useMemo<ItemId[]>(() => [...gearFrom(cleared), ...(found.length === secretIds.length ? (["glasses"] as const) : [])], [cleared, found]);
   const heroDraw = useMemo<Draw>(() => (p, frame) => drawHero(p, frame, walking ? "walk" : "idle", gear), [gear, walking]);
 
   const goTo = useCallback(
@@ -89,6 +99,8 @@ export function Journey() {
       motion.current?.stop();
       setOpen(null);
       setBag(false);
+      setPets(0);
+      hush();
       const path: Point[] = [];
       if (target > at) for (let i = at + 1; i <= target; i++) path.push(...routeTo(i).slice(1));
       else for (let i = at; i > target; i--) path.push(...routeTo(i).reverse().slice(1));
@@ -122,7 +134,7 @@ export function Journey() {
       }
       setOpen(target);
     },
-    [at, reduced, x, y],
+    [at, reduced, x, y, hush],
   );
 
   // O painel fica do lado oposto ao protagonista, para não escondê-lo.
@@ -165,7 +177,8 @@ export function Journey() {
         <m.div style={{ x: cameraX, y: cameraY }} className="absolute top-0 left-0">
           {/* eslint-disable-next-line @next/next/no-img-element -- pixel art: o otimizador borraria os pixels. */}
           <img src="/journey/map.png" alt="" {...WORLD} className="max-w-none [image-rendering:pixelated]" style={{ width: WORLD.width * scale, height: WORLD.height * scale }} />
-          <Scenery scale={scale} />
+          <Scenery scale={scale} night={eggs.night} away={eggs.away} />
+          <SecretSpots scale={scale} active={screen === "map"} night={eggs.night} playing={eggs.playing} discover={discover} summon={eggs.summon} toggleNight={eggs.toggleNight} />
           {screen === "map" && (
             <ol aria-label={t("map")}>
               {[...regions, null].map((region, index) => {
@@ -199,7 +212,7 @@ export function Journey() {
             </ol>
           )}
           {gear.includes("dragon") && (
-            <m.div aria-hidden="true" style={{ x: petX, y: petY }} className="pointer-events-none absolute top-0 left-0">
+            <m.div style={{ x: petX, y: petY }} className="pointer-events-none absolute top-0 left-0">
               <div
                 className="absolute transition-transform duration-300"
                 style={{
@@ -208,13 +221,40 @@ export function Journey() {
                   transform: `translateX(${-facing * 38 * heroScale}px) scaleX(${facing})`,
                 }}
               >
-                <PixelCanvas {...DRAGON} scale={heroScale} fps={12} draw={dragon} />
+                <button
+                  type="button"
+                  inert={screen !== "map"}
+                  aria-label={eggText("pet", { pet: t("petName") })}
+                  onClick={() => {
+                    setPets(asleep ? 0 : pets + 1);
+                    if (!pets) discover("dragon");
+                  }}
+                  className="pointer-events-auto block cursor-pointer focus-visible:outline-3 focus-visible:outline-[#ffe08a]"
+                >
+                  <PixelCanvas {...DRAGON} scale={heroScale} fps={asleep ? 6 : 12} draw={asleep ? dozing : dragon} />
+                </button>
+                {pets > 0 && !asleep && (
+                  <div key={pets} className="absolute bottom-3/4 left-0">
+                    <PixelCanvas {...HEARTS} scale={heroScale} fps={12} frames={18} still={6} draw={drawHearts} />
+                  </div>
+                )}
               </div>
             </m.div>
           )}
-          <m.div aria-hidden="true" style={{ x: heroX, y: heroY }} className="pointer-events-none absolute top-0 left-0">
+          <m.div style={{ x: heroX, y: heroY }} className="pointer-events-none absolute top-0 left-0">
             <div className="absolute" style={{ left: (-HERO.width * heroScale) / 2, top: -(HERO.height - 2) * heroScale, transform: `scaleX(${facing})` }}>
-              <PixelCanvas {...HERO} scale={heroScale} fps={walking ? 14 : 10} draw={heroDraw} />
+              <button
+                type="button"
+                inert={screen !== "map"}
+                aria-label={eggText("hero")}
+                onClick={() => {
+                  heroTaps.current = (heroTaps.current + 1) % 5;
+                  if (!heroTaps.current) discover("console");
+                }}
+                className="pointer-events-auto block cursor-pointer focus-visible:outline-3 focus-visible:outline-[#ffe08a]"
+              >
+                <PixelCanvas {...HERO} scale={heroScale} fps={walking ? 14 : 10} draw={heroDraw} />
+              </button>
             </div>
             {gear.includes("oracle-eye") && (
               <div className="absolute" style={{ left: HERO.width * heroScale * 0.8 * facing - (COMPANION.width * heroScale) / 2, top: -HERO.height * heroScale * 1.02 }}>
@@ -242,7 +282,7 @@ export function Journey() {
       )}
 
       {screen === "map" && (
-        <div className="absolute inset-x-4 top-4 z-10 flex flex-wrap justify-end gap-3">
+        <div className="pointer-events-none *:pointer-events-auto absolute inset-x-4 top-4 z-10 flex flex-wrap justify-end gap-3">
           <button
             type="button"
             aria-expanded={bag}
@@ -252,7 +292,7 @@ export function Journey() {
             }}
             className="pixel-btn pixel-btn-ghost mr-auto"
           >
-            {t("bag", { count: gear.length, total: regions.length })}
+            {t("bag", { count: gearFrom(cleared).length, total: regions.length })}
           </button>
           {cleared.length > 0 && !walking && (
             <button
@@ -305,11 +345,12 @@ export function Journey() {
               );
             })}
           </ul>
+          <SecretList found={found} />
         </section>
       )}
 
       {screen === "map" && open === null && !bag && !walking && (
-        <nav aria-label={t("map")} className="absolute inset-x-4 bottom-6 z-10 flex flex-wrap justify-center gap-4">
+        <nav aria-label={t("map")} className="pointer-events-none *:pointer-events-auto absolute inset-x-4 bottom-6 z-10 flex flex-wrap justify-center gap-4">
           {at > 0 && (
             <button type="button" onClick={() => choose(at - 1)} className="pixel-btn pixel-btn-ghost">
               {t("previousRegion")}
@@ -362,6 +403,21 @@ export function Journey() {
           </div>
         </div>
       )}
+
+      {screen === "map" && !bag && (
+        <SecretBalloon
+          notice={eggs.notice}
+          count={found.length}
+          view={view}
+          zoom={scale / DENSITY}
+          heroZoom={heroScale}
+          facing={facing}
+          camera={{ x: cameraX, y: cameraY }}
+          hero={{ x: heroX, y: heroY }}
+          pet={{ x: petX, y: petY }}
+        />
+      )}
+      {screen === "map" && eggs.giant && <GiantDragon width={view.width} height={view.height} onEnd={eggs.landGiant} />}
 
       {battling && (
         <Battle

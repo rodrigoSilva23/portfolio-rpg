@@ -80,6 +80,18 @@
     "results": "Resultados",
     "education": "Formação"
   },
+  "Recruiter": {
+    "open": "Recrutadores",
+    "title": "Resumo para recrutadores",
+    "close": "Fechar",
+    "current": "Trabalho atual",
+    "experience": "Experiência",
+    "since": "Desde {date}, em {count} empresas e instituições",
+    "education": "Formação",
+    "skills": "Principais tecnologias",
+    "resume": "Ver currículo completo",
+    "projects": "Ver projetos"
+  },
   "Projects": {
     "title": "Projetos e arquitetura",
     "intro": "Cinco sistemas em que trabalhei, com as partes que os compõem e as tecnologias que usei.",
@@ -119,5 +131,74 @@
     "title": "Este caminho não está no mapa",
     "body": "O endereço pode ter mudado. Volte para a jornada e escolha outro rumo.",
     "back": "Voltar para a jornada"
+  },
+  "Secrets": {
+    "found": "Segredo encontrado! {count} de {total}",
+    "count": "Segredos: {count} de {total}",
+    "prize": "Encontre todos para ganhar um item secreto.",
+    "complete": "Óculos do Debugger: agora Rodrigo enxerga bugs antes do deploy.",
+    "command": "segredo",
+    "hello": "Olá, dev! Você abriu o inventário secreto.",
+    "invite": "Digite {command} para guardar este achado. Gostou do código? Fale comigo:",
+    "hero": "Rodrigo",
+    "pet": "Fazer carinho em {pet}",
+    "lighthouse": {
+      "name": "Modo escuro",
+      "label": "Farol",
+      "text": "Apaguei o sol! Todo dev prefere o modo escuro."
+    },
+    "bug": {
+      "name": "Caça ao bug",
+      "label": "Pedra suspeita",
+      "catch": "Pegar o bug",
+      "text": "Você me pegou! Mas eu juro que era uma funcionalidade."
+    },
+    "teapot": {
+      "name": "Erro 418",
+      "label": "Bule",
+      "text": "418: sou um bule. Não insista, eu não passo café."
+    },
+    "duck": {
+      "name": "Pato de borracha",
+      "label": "Pato de borracha",
+      "text": "...quack. (Você explicou o problema inteiro e achou o erro sozinho.)"
+    },
+    "dragon": {
+      "name": "Amigo do dragão",
+      "text": "Que carinho bom! Depois de dez, eu durmo."
+    },
+    "konami": {
+      "name": "Código Konami",
+      "text": "↑↑↓↓←→←→BA! Olha o tamanho desse dragão!"
+    },
+    "console": {
+      "name": "Console aberto",
+      "text": "> console.log(\"Oi, eu sou o Rodrigo!\") Você achou o meu console."
+    },
+    "scooter": {
+      "name": "Entrega expressa",
+      "label": "Moto de entregas",
+      "text": "Bi-bi! Pedido entregue em 30 ms."
+    },
+    "chimney": {
+      "name": "Fumaça de código",
+      "label": "Chaminés da fábrica",
+      "text": "Aqui a gente queima café e solta código."
+    },
+    "clock": {
+      "name": "Só mais 5 minutos",
+      "label": "Relógio da torre",
+      "text": "Só mais 5 minutos e o deploy sai. Prometo!"
+    },
+    "legacy": {
+      "name": "Monstro do legado",
+      "label": "Tentáculo com uma placa",
+      "text": "NÃO MEXA! Ninguém sabe por quê, mas está funcionando."
+    },
+    "kraken": {
+      "name": "Kraken dos Endpoints",
+      "label": "Barquinho",
+      "text": "GET /barco → 200 OK. Valeu, agora ele é meu!"
+    }
   }
 }

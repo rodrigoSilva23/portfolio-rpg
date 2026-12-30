@@ -80,6 +80,18 @@
     "results": "Results",
     "education": "Education"
   },
+  "Recruiter": {
+    "open": "Recruiters",
+    "title": "Summary for recruiters",
+    "close": "Close",
+    "current": "Current job",
+    "experience": "Experience",
+    "since": "Since {date}, at {count} companies and institutions",
+    "education": "Education",
+    "skills": "Main technologies",
+    "resume": "See full résumé",
+    "projects": "See projects"
+  },
   "Projects": {
     "title": "Projects and architecture",
     "intro": "Five systems I worked on, with the parts that make them up and the technologies I used.",
@@ -119,5 +131,74 @@
     "title": "This path isn't on the map",
     "body": "The address may have changed. Go back to the journey and pick another way.",
     "back": "Back to the journey"
+  },
+  "Secrets": {
+    "found": "Secret found! {count} of {total}",
+    "count": "Secrets: {count} of {total}",
+    "prize": "Find them all to win a secret item.",
+    "complete": "Debugger Glasses: Rodrigo now sees bugs before the deploy.",
+    "command": "secret",
+    "hello": "Hello, dev! You opened the secret inventory.",
+    "invite": "Type {command} to keep this find. Like the code? Get in touch:",
+    "hero": "Rodrigo",
+    "pet": "Pet {pet}",
+    "lighthouse": {
+      "name": "Dark mode",
+      "label": "Lighthouse",
+      "text": "I turned off the sun! Every dev prefers dark mode."
+    },
+    "bug": {
+      "name": "Bug hunt",
+      "label": "Suspicious rock",
+      "catch": "Catch the bug",
+      "text": "You got me! But I swear I was a feature."
+    },
+    "teapot": {
+      "name": "Error 418",
+      "label": "Teapot",
+      "text": "418: I'm a teapot. Don't insist, I don't brew coffee."
+    },
+    "duck": {
+      "name": "Rubber duck",
+      "label": "Rubber duck",
+      "text": "...quack. (You explained the whole problem and found the mistake yourself.)"
+    },
+    "dragon": {
+      "name": "Dragon's friend",
+      "text": "That feels nice! After ten, I fall asleep."
+    },
+    "konami": {
+      "name": "Konami code",
+      "text": "↑↑↓↓←→←→BA! Look at the size of that dragon!"
+    },
+    "console": {
+      "name": "Open console",
+      "text": "> console.log(\"Hi, I'm Rodrigo!\") You found my console."
+    },
+    "scooter": {
+      "name": "Express delivery",
+      "label": "Delivery scooter",
+      "text": "Beep beep! Order delivered in 30 ms."
+    },
+    "chimney": {
+      "name": "Code smoke",
+      "label": "Factory chimneys",
+      "text": "Here we burn coffee and release code."
+    },
+    "clock": {
+      "name": "Just 5 more minutes",
+      "label": "Tower clock",
+      "text": "Just 5 more minutes and the deploy is out. I promise!"
+    },
+    "legacy": {
+      "name": "Legacy monster",
+      "label": "Tentacle holding a sign",
+      "text": "DO NOT TOUCH! Nobody knows why, but it works."
+    },
+    "kraken": {
+      "name": "Endpoint Kraken",
+      "label": "Little boat",
+      "text": "GET /boat → 200 OK. Thanks, it's mine now!"
+    }
   }
 }

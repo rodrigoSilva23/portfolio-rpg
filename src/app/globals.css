@@ -288,6 +288,15 @@
     transform: translateY(-18%) scale(1.15);
   }
 }
+.fx-pop {
+  animation: pop 240ms steps(5) both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
 .fx-blink {
   animation: soft-blink 1s steps(2) infinite;
 }
